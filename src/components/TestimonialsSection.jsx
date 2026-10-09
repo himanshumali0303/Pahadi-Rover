@@ -3,16 +3,21 @@ import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import { QuoteIcon, StarIcon } from "@/components/Icons";
 import { getTestimonialRating, testimonials, } from "@/data/testimonials";
+import { getTestimonials } from "@/api/testimonials";
+import { mapTestimonialRecord } from "@/api/normalize";
+import { useLiveList } from "@/hooks/useApi";
 const MAX_RATING = 5;
 export function TestimonialsSection({ showHeading = true, }) {
+    const live = useLiveList(getTestimonials, mapTestimonialRecord, testimonials);
+    const items = live.live ? live.items : testimonials;
     return (<section id="testimonials" className="scroll-mt-24 py-16 sm:py-24">
       <Container>
         {showHeading ? (<SectionHeading eyebrow="Guest Stories" title="What our guests say" subtitle="A few words from the people who stayed with us and came back."/>) : null}
 
         <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {testimonials.map((testimonial, index) => {
+          {items.map((testimonial, index) => {
             const rating = getTestimonialRating(testimonial);
-            return (<li key={testimonial.id} className="h-full">
+            return (<li key={testimonial.id ?? index} className="h-full">
                 <Reveal delay={(index % 3) * 80} className="h-full">
                   <article className="flex h-full flex-col rounded-3xl border border-line bg-snow p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
                     <QuoteIcon className="h-7 w-7 text-cafe/60"/>
@@ -42,10 +47,11 @@ export function TestimonialsSection({ showHeading = true, }) {
         })}
         </ul>
 
+        {!live.live ? (
         <p className="mt-10 text-center text-xs text-muted">
           Sample reviews for layout preview — the owner&apos;s real guest feedback
           will be published here.
-        </p>
+        </p>) : null}
       </Container>
     </section>);
 }

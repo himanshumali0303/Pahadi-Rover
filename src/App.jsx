@@ -14,6 +14,19 @@ import Rooms from "@/pages/Rooms";
 import Gallery from "@/pages/Gallery";
 import Contact from "@/pages/Contact";
 import NotFound from "@/pages/NotFound";
+import { AuthProvider } from "@/admin/AuthProvider";
+import { AdminLayout } from "@/admin/AdminLayout";
+import { RequireAuth } from "@/admin/RequireAuth";
+import LoginPage from "@/pages/admin/LoginPage";
+import RegisterPage from "@/pages/admin/RegisterPage";
+import DashboardPage from "@/pages/admin/DashboardPage";
+import GalleryAdminPage from "@/pages/admin/GalleryPage";
+import TestimonialsAdminPage from "@/pages/admin/TestimonialsPage";
+import CafeCategoriesPage from "@/pages/admin/CafeCategoriesPage";
+import CafeItemsPage from "@/pages/admin/CafeItemsPage";
+import RoomsAdminPage from "@/pages/admin/RoomsPage";
+import RoomCreatePage from "@/pages/admin/RoomCreatePage";
+import RoomDetailsPage from "@/pages/admin/RoomDetailsPage";
 
 // Next.js scrolls to the top on navigation and to the anchor on #hash links.
 // React Router does neither on its own, so this reproduces that behaviour.
@@ -36,22 +49,16 @@ function ScrollManager() {
 
 // Next.js rendered the root layout metadata plus the active page's on every
 // route, so exactly one <Seo> per navigation — merged here rather than one per
-// component, which would emit duplicate tags.
+// component, which would emit duplicate tags. Admin paths have no page META,
+// so they fall back to the site defaults.
 function RouteSeo() {
   const { pathname } = useLocation();
   return <Seo meta={pageMetaFor(pathname)} />;
 }
 
-export default function App() {
+function PublicShell() {
   return (
     <>
-      <RouteSeo />
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-pahadi focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-snow"
-      >
-        Skip to content
-      </a>
       <Navbar />
       <main id="main">
         <Routes>
@@ -67,7 +74,51 @@ export default function App() {
       </main>
       <Footer />
       {hasWhatsApp ? <WhatsAppFloat /> : null}
-      <ScrollManager />
     </>
+  );
+}
+
+function AdminShell() {
+  return (
+    <main id="main">
+      <Routes>
+        <Route path="/admin/login" element={<LoginPage />} />
+        <Route path="/admin/register" element={<RegisterPage />} />
+        <Route path="/admin" element={<RequireAuth />}>
+          <Route element={<AdminLayout />}>
+            <Route index element={<DashboardPage />} />
+            <Route path="gallery" element={<GalleryAdminPage />} />
+            <Route path="testimonials" element={<TestimonialsAdminPage />} />
+            <Route path="cafe" element={<CafeCategoriesPage />} />
+            <Route path="cafe/:categoryId" element={<CafeItemsPage />} />
+            <Route path="rooms" element={<RoomsAdminPage />} />
+            <Route path="rooms/new" element={<RoomCreatePage />} />
+            <Route path="rooms/:roomId" element={<RoomDetailsPage />} />
+          </Route>
+        </Route>
+      </Routes>
+    </main>
+  );
+}
+
+function AppShell() {
+  const { pathname } = useLocation();
+  const isAdmin = pathname.startsWith("/admin");
+  return isAdmin ? <AdminShell /> : <PublicShell />;
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <RouteSeo />
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-pahadi focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-snow"
+      >
+        Skip to content
+      </a>
+      <AppShell />
+      <ScrollManager />
+    </AuthProvider>
   );
 }

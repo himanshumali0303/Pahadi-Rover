@@ -2,6 +2,7 @@ import { Container } from "@/components/Container";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import { hasPrice, menuCategories, menuTagLabels, } from "@/data/menu";
+import { useLiveMenu } from "@/hooks/useApi";
 const tagClasses = {
     veg: "border-muted/50 text-muted",
     vegan: "border-muted/50 text-muted",
@@ -11,18 +12,20 @@ const tagClasses = {
 };
 export function MenuList() {
     const tagLabels = menuTagLabels();
+    const live = useLiveMenu(menuCategories);
+    const categories = live.live ? live.categories : menuCategories;
     return (<section id="menu" className="scroll-mt-24 py-16 sm:py-24">
       <Container>
         <SectionHeading eyebrow="Our Menu" title="Something for every kind of morning" subtitle="Simple, seasonal and cooked to order — from a first espresso to a full plate of local food."/>
 
         <nav aria-label="Menu categories" className="mt-10 flex flex-wrap items-center justify-center gap-2">
-          {menuCategories.map((category) => (<a key={category.id} href={`#${category.id}`} className="rounded-full border border-line bg-snow px-4 py-2 text-sm font-medium text-muted transition-colors duration-200 hover:border-pahadi hover:bg-pahadi/5 hover:text-pahadi focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pahadi">
+          {categories.map((category) => (<a key={category.id} href={`#${category.id}`} className="rounded-full border border-line bg-snow px-4 py-2 text-sm font-medium text-muted transition-colors duration-200 hover:border-pahadi hover:bg-pahadi/5 hover:text-pahadi focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pahadi">
               {category.name}
             </a>))}
         </nav>
 
         <div className="mt-10 grid items-start gap-6 lg:grid-cols-2">
-          {menuCategories.map((category, index) => (<Reveal key={category.id} delay={index % 2 === 1 ? 100 : 0} className="h-full">
+          {categories.map((category, index) => (<Reveal key={category.id} delay={index % 2 === 1 ? 100 : 0} className="h-full">
               <div className="h-full rounded-3xl border border-line bg-snow p-6 sm:p-7">
                 <h3 id={category.id} className="scroll-mt-28 font-display text-2xl font-semibold tracking-tight text-text">
                   {category.name}
@@ -32,7 +35,7 @@ export function MenuList() {
                   </p>) : null}
 
                 <ul className="mt-6 space-y-5">
-                  {category.items.map((item) => (<li key={item.name}>
+                  {category.items.map((item) => (<li key={item.id ?? item.name}>
                       <div className="flex items-baseline gap-3">
                         <span className="font-medium text-text">{item.name}</span>
                         <span aria-hidden="true" className="flex-1 border-b border-dotted border-line"/>
@@ -60,10 +63,11 @@ export function MenuList() {
             </Reveal>))}
         </div>
 
+        {!live.live ? (
         <p className="mt-10 text-center text-xs text-muted">
           Sample menu — the owner&apos;s own menu and prices will be published
           soon. Ask us for today&apos;s specials.
-        </p>
+        </p>) : null}
       </Container>
     </section>);
 }

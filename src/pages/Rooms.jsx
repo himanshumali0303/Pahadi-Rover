@@ -6,9 +6,10 @@ import { BookingCTA } from "@/components/BookingCTA";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { StayFacts } from "@/components/StayFacts";
 import { RoomGallery } from "@/components/RoomGallery";
-import { rooms, getRoomMeta } from "@/data/rooms";
+import { rooms as staticRooms, getRoomMeta } from "@/data/rooms";
 import { hasWhatsApp, buildWhatsAppUrl, roomEnquiryMessage, buildRoomEnquiry, } from "@/lib/whatsapp";
 import { FacilityChips } from "@/components/FacilityChips";
+import { useLiveRooms } from "@/hooks/useApi";
 export const META = {
     title: "Rooms & Stay",
     description: "Two comfortable rooms at Pahadi Rover in the hills â€” see every photo of each room and enquire about availability.",
@@ -17,6 +18,8 @@ export const META = {
     },
 };
 export default function RoomsPage() {
+    const live = useLiveRooms(staticRooms);
+    const rooms = live.live ? live.rooms : staticRooms;
     return (<>
       <PageHero eyebrow="Stay With Us" title="Two rooms, both with the hills outside" subtitle="No fuss, no frills â€” comfortable rooms, warm service, and every photo of each room on this page." image="/views/view-01.jpg" imageAlt="The mountain view from the property"/>
 

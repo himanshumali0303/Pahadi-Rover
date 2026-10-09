@@ -2,13 +2,28 @@ import { useState } from "react";
 import { Container } from "@/components/Container";
 import { GalleryLightbox } from "@/components/GalleryLightbox";
 import { SectionHeading } from "@/components/SectionHeading";
-import { galleryByCategory, galleryCategories, MOUNTAIN_BANNER, } from "@/data/gallery";
-const FILTERS = ["All", ...galleryCategories];
+import { galleryCategories, galleryImages, MOUNTAIN_BANNER, } from "@/data/gallery";
+import { getGallery } from "@/api/gallery";
+import { mapGalleryRecord } from "@/api/normalize";
+import { useLiveList } from "@/hooks/useApi";
+
+const STATIC_FILTERS = ["All", ...galleryCategories];
+
 export function GallerySection({ showHeading = true, }) {
     const [filter, setFilter] = useState("All");
     const [lightboxIndex, setLightboxIndex] = useState(null);
-    const images = galleryByCategory(filter);
-    const photoCount = galleryByCategory("All").length;
+    // When a backend is configured, the gallery is whatever the API returns;
+    // otherwise the published photo set is used untouched.
+    const live = useLiveList(getGallery, mapGalleryRecord, galleryImages);
+    const source = live.live ? live.items : galleryImages;
+    const categories = live.live
+        ? ["All", ...new Set(source.map((image) => image.category))]
+        : STATIC_FILTERS;
+    const activeFilter = categories.includes(filter) ? filter : "All";
+    const images = activeFilter === "All"
+        ? source
+        : source.filter((image) => image.category === activeFilter);
+    const photoCount = source.length;
     return (<section id="gallery" className="scroll-mt-24 py-16 sm:py-24">
       {/* Mountain banner sits at the top of the gallery, full-bleed. */}
       <div className="relative isolate mb-12 overflow-hidden sm:mb-16">
@@ -32,7 +47,7 @@ export function GallerySection({ showHeading = true, }) {
         {showHeading ? (<SectionHeading eyebrow="Gallery" title="Moments at Pahadi Rover" subtitle="A glimpse of the café, the rooms and the views that greet you here."/>) : null}
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Filter gallery by category">
-          {FILTERS.map((category) => (<button key={category} type="button" aria-pressed={filter === category} onClick={() => setFilter(category)} className={`rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pahadi ${filter === category
+          {categories.map((category) => (<button key={category} type="button" aria-pressed={activeFilter === category} onClick={() => setFilter(category)} className={`rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pahadi ${activeFilter === category
                 ? "bg-pahadi text-snow"
                 : "bg-snow text-muted hover:bg-pahadi/5 hover:text-pahadi"}`}>
               {category}
@@ -40,7 +55,7 @@ export function GallerySection({ showHeading = true, }) {
         </div>
 
         <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
-          {images.map((image, index) => (<li key={`${image.category}-${index}`}>
+          {images.map((image, index) => (<li key={image.id ?? `${image.category}-${index}`}>
               <button type="button" onClick={() => setLightboxIndex(index)} aria-label={`Open photo: ${image.title}`} className="group relative block w-full overflow-hidden rounded-2xl border border-line focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pahadi">
                 <img src={image.src} alt={image.alt} width={image.width} height={image.height} className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy"/>
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"/>
