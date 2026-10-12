@@ -12,9 +12,10 @@
 //   Category    { id, name, blurb?, description? }
 //   CafeItem    { id, name, description?, price?, tags? }
 //   Room        { id, name, short_description?, long_description?, price?,
-//                 max_guests?, availability_text? }
+//                 price_unit?, max_guests?, bedrooms?, bathrooms?,
+//                 breakfast?, availability_text? }
 //   Facility    { id, name, description? }
-//   RoomImage   { id, image, alt? }
+//   RoomImage   { id, image, alt?, is_primary? }
 //
 // Assumed auth contract (simplejwt / dj-rest-auth style):
 //   POST /api/auth/register/  { username, email, password, re_password }
@@ -58,7 +59,14 @@ export const ROOM_FIELDS = {
   shortDescription: "short_description",
   longDescription: "long_description",
   price: "price",
+  // PROPOSED backend field — not yet confirmed. `per_night` | `per_person`.
+  priceUnit: "price_unit",
   maxGuests: "max_guests",
+  bedrooms: "bedrooms",
+  bathrooms: "bathrooms",
+  // OPTIONAL free-text breakfast note (e.g. "Breakfast included"). Only shown
+  // when the backend actually provides it — never inferred.
+  breakfast: "breakfast",
 };
 
 export const FACILITY_FIELDS = {
@@ -69,7 +77,38 @@ export const FACILITY_FIELDS = {
 export const ROOM_IMAGE_FIELDS = {
   image: "image",
   alt: "alt",
+  // PROPOSED backend field marking the card/gallery primary photo.
+  isPrimary: "is_primary",
 };
+
+// PROPOSED server-side filter query parameter names. The backend owner has
+// stated filtering exists (max guests, bedrooms, bathrooms, min/max price) but
+// the exact query keys were not available to inspect — confirm these before
+// relying on them. They live here so a single edit updates the whole app.
+export const ROOM_FILTER_PARAMS = {
+  maxGuests: "max_guests",
+  bedrooms: "bedrooms",
+  bathrooms: "bathrooms",
+  minPrice: "min_price",
+  maxPrice: "max_price",
+};
+
+/** Maps the filter UI's state onto the (assumed) set of backend query params. */
+export function buildRoomFilterParams(filters = {}) {
+  const out = {};
+  const add = (state, value) => {
+    const numeric = Number(value);
+    if (Number.isFinite(numeric) && numeric > 0) {
+      out[ROOM_FILTER_PARAMS[state]] = numeric;
+    }
+  };
+  add("maxGuests", filters.maxGuests);
+  add("bedrooms", filters.bedrooms);
+  add("bathrooms", filters.bathrooms);
+  add("minPrice", filters.minPrice);
+  add("maxPrice", filters.maxPrice);
+  return out;
+}
 
 /** Builds the register payload from the form's { username, email, password, confirm }. */
 export function buildRegisterPayload({ username, email, password, confirm }) {

@@ -12,7 +12,7 @@ const ROOM_2_COUNT = 10;
 export const rooms = [
     {
         id: "room-1",
-        name: "Room 1",
+        name: "Mountain View",
         shortDescription: "A comfortable private room where you can wake up to open mountain views.",
         longDescription: "A comfortable, private room designed for slow mornings. Open the curtains to rolling hills and fresh mountain air, then head down to the café for your first cup of the day.",
         facilities: ["Comfortable stay", "Mountain views", "Private room", "Wi-Fi"],

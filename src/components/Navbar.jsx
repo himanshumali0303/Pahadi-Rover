@@ -6,7 +6,7 @@ import { CloseIcon, MenuIcon } from "@/components/Icons";
 // The site's navigation, unchanged from the original build. No category
 // shortcuts were added here on purpose — this is the full page list.
 const NAV_LINKS = [
-    { label: "Home", href: "/" },
+    { label: "Home", href: "/home" },
     { label: "About", href: "/about" },
     { label: "Café", href: "/cafe" },
     { label: "Menu", href: "/cafe/menu" },

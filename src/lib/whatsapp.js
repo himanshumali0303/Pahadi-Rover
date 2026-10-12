@@ -28,6 +28,18 @@ export function buildRoomEnquiryMessage(input) {
 export function roomEnquiryMessage(roomName) {
     return `Hello Pahadi Rover, I would like to enquire about the "${roomName}". Could you share availability and details?`;
 }
+// Pre-fills the WhatsApp chat from the Check Availability preference form. It
+// only relays what the guest entered — it never claims the dates are available.
+export function availabilityEnquiryMessage({ roomName, checkIn, checkOut, guests }) {
+    const lines = [
+        `Hello Pahadi Rover, I would like to check availability for "${roomName}".`,
+        "",
+        `Check-in: ${checkIn || "Not specified"}`,
+        `Check-out: ${checkOut || "Not specified"}`,
+        `Guests: ${guests || "Not specified"}`,
+    ];
+    return lines.join("\n");
+}
 export function buildRoomEnquiry() {
     return "Hello Pahadi Rover, I would like to enquire about a stay. Could you share availability and pricing?";
 }

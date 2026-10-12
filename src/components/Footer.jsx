@@ -4,7 +4,7 @@ import { SITE, LOCATION, isConfigured } from "@/data/site";
 import { buildWhatsAppUrl, generalEnquiryMessage, hasWhatsApp } from "@/lib/whatsapp";
 import { FacebookIcon, InstagramIcon, MailIcon, MapPinIcon, PhoneIcon, WhatsAppIcon, } from "@/components/Icons";
 const QUICK_LINKS = [
-    { label: "Home", href: "/" },
+    { label: "Home", href: "/home" },
     { label: "About", href: "/about" },
     { label: "Café", href: "/cafe" },
     { label: "Menu", href: "/cafe/menu" },

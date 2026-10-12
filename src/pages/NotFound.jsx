@@ -19,7 +19,7 @@ export default function NotFound() {
           The page you&apos;re looking for has wandered off into the forest. Let&apos;s
           get you back to the trail.
         </p>
-        <Link to="/" className="mt-8 inline-flex items-center justify-center rounded-full bg-pahadi px-7 py-3.5 text-base font-semibold text-snow transition-colors hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pahadi">
+        <Link to="/home" className="mt-8 inline-flex items-center justify-center rounded-full bg-pahadi px-7 py-3.5 text-base font-semibold text-snow transition-colors hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pahadi">
           Back to Home
         </Link>
       </div>

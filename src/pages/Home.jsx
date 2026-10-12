@@ -1,4 +1,5 @@
 import { Hero } from "@/components/Hero";
+import { EnquiryBar } from "@/components/EnquiryBar";
 import { IntroSection } from "@/components/IntroSection";
 import { CafeSection } from "@/components/CafeSection";
 import { RoomsSection } from "@/components/RoomsSection";
@@ -53,6 +54,7 @@ export default function HomePage() {
       <JsonLd data={cafeLd}/>
       <JsonLd data={stayLd}/>
       <Hero />
+      <EnquiryBar />
       <IntroSection />
       <CafeSection />
       <RoomsSection />

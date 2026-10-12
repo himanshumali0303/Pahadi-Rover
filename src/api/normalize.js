@@ -111,13 +111,14 @@ export function mapFacilityRecord(record) {
   return pick(record, ["name", "title", "label"]) ?? "";
 }
 
-/** Room image record -> { src, alt } used by RoomCard / RoomGallery. */
+/** Room image record -> { id, src, alt, isPrimary } used by RoomCard / gallery. */
 export function mapRoomImageRecord(record) {
   const src = readImage(record);
   return {
     id: asId(record?.id),
     src,
     alt: pick(record, ["alt", "image_alt", "caption"]) ?? "Room photo",
+    isPrimary: Boolean(pick(record, ["is_primary", "isPrimary", "primary"])),
   };
 }
 
@@ -141,7 +142,11 @@ export function mapRoomRecord(record) {
     facilities: [],
     images: [],
     maxGuests: pick(record, ["max_guests", "maxGuests", "capacity"]),
+    bedrooms: pick(record, ["bedrooms", "bedroom_count"]),
+    bathrooms: pick(record, ["bathrooms", "bathroom_count"]),
     price: pick(record, ["price", "rate"]),
+    priceUnit: pick(record, ["price_unit", "priceUnit", "rate_unit"]),
+    breakfast: pick(record, ["breakfast", "breakfast_info"]),
     availabilityText: pick(record, ["availability_text", "availabilityText"]),
   };
 }

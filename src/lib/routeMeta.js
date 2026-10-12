@@ -12,7 +12,7 @@ import { META as GALLERY } from "@/pages/Gallery";
 import { META as CONTACT } from "@/pages/Contact";
 
 const BY_PATH = {
-  "/": HOME,
+  "/home": HOME,
   "/about": ABOUT,
   "/cafe": CAFE,
   "/cafe/menu": MENU,
@@ -23,5 +23,8 @@ const BY_PATH = {
 
 export function pageMetaFor(pathname) {
   const path = pathname.replace(/\/+$/, "") || "/";
-  return BY_PATH[path] || null;
+  if (BY_PATH[path]) return BY_PATH[path];
+  // Dynamic room detail pages reuse the rooms listing metadata.
+  if (path.startsWith("/rooms/")) return BY_PATH["/rooms"];
+  return null;
 }

@@ -13,7 +13,7 @@ const sizeClasses = {
     md: "px-5 py-2.5 text-sm",
     lg: "px-7 py-3.5 text-base",
 };
-export function Button({ href, external = false, variant = "primary", size = "md", className = "", children, onClick, }) {
+export function Button({ href, external = false, variant = "primary", size = "md", type = "button", className = "", children, onClick, }) {
     const classes = `inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
     if (href && external) {
         return (<a href={href} target="_blank" rel="noopener noreferrer" className={classes}>
@@ -25,7 +25,7 @@ export function Button({ href, external = false, variant = "primary", size = "md
         {children}
       </Link>);
     }
-    return (<button type="button" onClick={onClick} className={classes}>
+    return (<button type={type} onClick={onClick} className={classes}>
       {children}
     </button>);
 }

@@ -11,9 +11,12 @@ import About from "@/pages/About";
 import Cafe from "@/pages/Cafe";
 import Menu from "@/pages/Menu";
 import Rooms from "@/pages/Rooms";
+import RoomDetails from "@/pages/RoomDetails";
 import Gallery from "@/pages/Gallery";
 import Contact from "@/pages/Contact";
 import NotFound from "@/pages/NotFound";
+import CafeAdminApp from "@/cafeadmin/CafeAdminApp";
+import { isCafeAdminPath } from "@/cafeadmin/routes.js";
 import { AuthProvider } from "@/admin/AuthProvider";
 import { AdminLayout } from "@/admin/AdminLayout";
 import { RequireAuth } from "@/admin/RequireAuth";
@@ -62,11 +65,12 @@ function PublicShell() {
       <Navbar />
       <main id="main">
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/home" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/cafe" element={<Cafe />} />
           <Route path="/cafe/menu" element={<Menu />} />
           <Route path="/rooms" element={<Rooms />} />
+          <Route path="/rooms/:roomId" element={<RoomDetails />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
@@ -103,6 +107,11 @@ function AdminShell() {
 
 function AppShell() {
   const { pathname } = useLocation();
+  // The Cafe Management panel is the default application: it owns the root
+  // route (/ redirects to /dashboard) plus /cafes, /categories and /menu-items.
+  // It renders its own providers, layout and data layer, independent of the
+  // public marketing site and the authenticated /admin area.
+  if (isCafeAdminPath(pathname)) return <CafeAdminApp />;
   const isAdmin = pathname.startsWith("/admin");
   return isAdmin ? <AdminShell /> : <PublicShell />;
 }
