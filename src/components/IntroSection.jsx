@@ -14,30 +14,30 @@ export function IntroSection() {
         <Reveal className="order-2 lg:order-1">
           <div className="relative">
             <div className="overflow-hidden rounded-[28px_0_28px_0] sm:rounded-[40px_0_40px_0] lg:rounded-[44px_0_44px_0]">
-              <img src="/property/property-02.jpg" alt="Arriving at Pahadi Rover" width={640} height={800} className="aspect-[4/5] h-full w-full object-cover"
+              <img src="/cafe/cafe-04.jpg" alt="Arriving at Pahadi Rovers" width={640} height={800} className="aspect-[4/5] h-full w-full object-cover"
         loading="lazy"/>
             </div>
             <div className="absolute bottom-4 right-4 rounded-2xl border border-line/80 bg-snow/95 px-4 py-3 shadow-sm backdrop-blur-sm sm:bottom-6 sm:right-6 sm:px-5 sm:py-4 lg:-bottom-5 lg:-right-5">
-              <p className="font-display text-lg font-semibold text-pahadi sm:text-2xl">
+              {/* <p className="font-display text-lg font-semibold text-pahadi sm:text-2xl">
                 Pahadi
               </p>
               <p className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.18em] text-muted sm:text-xs sm:tracking-[0.2em]">
                 in the heart of Himachal
-              </p>
+              </p> */}
             </div>
           </div>
         </Reveal>
 
         <Reveal className="order-1 lg:order-2" delay={100}>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-muted">
+          {/* <p className="text-xs font-bold uppercase tracking-[0.2em] text-muted">
             Welcome
-          </p>
+          </p> */}
           <h2 className="mt-4 max-w-xl text-balance font-display text-3xl font-semibold tracking-tight text-text sm:text-4xl">
-            Welcome to Pahadi Rover
+            Welcome to Pahadi Rovers
           </h2>
           <p className="mt-5 max-w-xl text-pretty leading-relaxed text-muted sm:text-lg">
             Whether you&apos;re stopping by for a cup of coffee or staying for a few
-            nights, Pahadi Rover is a place to relax, recharge and experience
+            nights, Pahadi Rovers is a place to relax, recharge and experience
             the mountains at your own pace.
           </p>
           <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4">

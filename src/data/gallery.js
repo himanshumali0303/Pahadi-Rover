@@ -17,7 +17,7 @@ function photo(src, title, category) {
 // cafe-01..03 are the owner's chosen opening shots (cafe1, cafe2, cafe3, in
 // that order); the rest follow in filename order.
 const CAFE_TITLES = [
-    "The café at Pahadi Rover",
+    "The café at Pahadi Rovers",
     "Inside the café",
     "Seating by the window",
     "A corner of the café",
@@ -33,7 +33,7 @@ const CAFE_TITLES = [
     "The café in detail",
     "Evening in the café",
     "A last cup of the day",
-    "Pahadi Rover café",
+    "Pahadi Rovers café",
 ];
 // --- Rooms ---
 const ROOM_1_TITLES = [
@@ -69,11 +69,11 @@ const VIEW_TITLES = [
 // Note: index 3 is DSC06800.JPG, the only JPEG in the source folder.
 const PROPERTY_TITLES = [
     "The property",
-    "Arriving at Pahadi Rover",
+    "Arriving at Pahadi Rovers",
     "Outside the main building",
     "Around the property",
     "The grounds",
-    "Pahadi Rover, in full",
+    "Pahadi Rovers, in full",
 ];
 /**
  * Order matters: café leads with the owner's chosen opening shots, then the

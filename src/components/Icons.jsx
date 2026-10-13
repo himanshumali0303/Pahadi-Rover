@@ -1,4 +1,4 @@
-import { ArrowRight as ArrowRightGlyph, BedDouble as BedDoubleGlyph, CalendarDays as CalendarDaysGlyph, Check as CheckGlyph, ChevronDown as ChevronDownGlyph, Clock as ClockGlyph, Coffee as CoffeeGlyph, Compass as CompassGlyph, ConciergeBell as ConciergeBellGlyph, Heart as HeartGlyph, Leaf as LeafGlyph, Mail as MailGlyph, MapPin as MapPinGlyph, Menu as MenuGlyph, Mountain as MountainGlyph, Navigation as NavigationGlyph, PawPrint as PawPrintGlyph, Phone as PhoneGlyph, Quote as QuoteGlyph, SquareParking as SquareParkingGlyph, Star as StarGlyph, Users as UsersGlyph, UtensilsCrossed as UtensilsCrossedGlyph, Wifi as WifiGlyph, X as CloseGlyph, } from "lucide-react";
+import { ArrowRight as ArrowRightGlyph, Bath as BathGlyph, BedDouble as BedDoubleGlyph, CalendarDays as CalendarDaysGlyph, Check as CheckGlyph, ChevronDown as ChevronDownGlyph, CigaretteOff as CigaretteOffGlyph, Clock as ClockGlyph, Coffee as CoffeeGlyph, Compass as CompassGlyph, ConciergeBell as ConciergeBellGlyph, Heart as HeartGlyph, Leaf as LeafGlyph, Mail as MailGlyph, MapPin as MapPinGlyph, Menu as MenuGlyph, Mountain as MountainGlyph, Navigation as NavigationGlyph, PawPrint as PawPrintGlyph, Phone as PhoneGlyph, Quote as QuoteGlyph, SquareParking as SquareParkingGlyph, Star as StarGlyph, Users as UsersGlyph, UtensilsCrossed as UtensilsCrossedGlyph, Wifi as WifiGlyph, X as CloseGlyph, } from "lucide-react";
 /** Wraps a Lucide glyph, keeping the default size each call site relied on. */
 function lucideIcon(Glyph, { size, strokeWidth }) {
     function Icon({ className = size }) {
@@ -16,6 +16,8 @@ export const MailIcon = lucideIcon(MailGlyph, ui);
 export const CoffeeIcon = lucideIcon(CoffeeGlyph, feature);
 export const BedIcon = lucideIcon(BedDoubleGlyph, feature);
 export const UtensilsCrossedIcon = lucideIcon(UtensilsCrossedGlyph, feature);
+export const BathIcon = lucideIcon(BathGlyph, feature);
+export const CigaretteOffIcon = lucideIcon(CigaretteOffGlyph, feature);
 export const ConciergeBellIcon = lucideIcon(ConciergeBellGlyph, feature);
 export const MountainIcon = lucideIcon(MountainGlyph, feature);
 export const UsersIcon = lucideIcon(UsersGlyph, feature);

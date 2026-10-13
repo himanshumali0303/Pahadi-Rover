@@ -107,9 +107,9 @@ test("seed database loads and exposes both cafes", async () => {
 });
 
 test("creating a cafe derives a unique slug and validates", async () => {
-    const cafe = await repos.cafes.create({ name: "Pahadi Rover Café" });
+    const cafe = await repos.cafes.create({ name: "Pahadi Rovers Café" });
     assert.match(cafe.id, /^cafe_/);
-    assert.equal(cafe.slug, "pahadi-rover-cafe-2");
+    assert.equal(cafe.slug, "pahadi-rovers-cafe-2");
 
     await assert.rejects(
         () => repos.cafes.create({ name: "A" }),
@@ -199,11 +199,42 @@ test("missing records surface a NotFoundError and stay isolated per cafe", async
     assert.ok(list.every((c) => c.cafeId === seeded));
 });
 
-test("the panel owns the app root and the four module paths", () => {
-    for (const path of ["/", "/dashboard", "/cafes", "/cafes/cafe_1", "/categories", "/menu-items", "/menu-items/item_1"]) {
+test("seed exposes editable sample testimonials", async () => {
+    const list = await repos.testimonials.list();
+    assert.ok(list.length >= 1);
+    assert.ok(list.every((t) => t.rating >= 1 && t.rating <= 5));
+    assert.ok(readDatabase().testimonials.length >= 1);
+});
+
+test("testimonials validate required fields and clamp the rating", async () => {
+    await assert.rejects(
+        () => repos.testimonials.create({ name: "A", quote: "short" }),
+        (error) => error instanceof ValidationError && Boolean(error.fields.name) && Boolean(error.fields.quote)
+    );
+
+    const created = await repos.testimonials.create({
+        name: "Rohan Mehta",
+        location: "Bengaluru",
+        quote: "Perfect stop on our drive to Manali.",
+        rating: 9,
+        context: "Stayed for a night",
+    });
+    assert.match(created.id, /^test_/);
+    assert.equal(created.rating, 5);
+
+    const updated = await repos.testimonials.update(created.id, { rating: 3, name: "R. Mehta" });
+    assert.equal(updated.rating, 3);
+    assert.equal(updated.name, "R. Mehta");
+
+    assert.equal(await repos.testimonials.remove(created.id), true);
+    await assert.rejects(() => repos.testimonials.get(created.id), NotFoundError);
+});
+
+test("the panel owns its module paths but not the app root", () => {
+    for (const path of ["/dashboard", "/cafes", "/cafes/cafe_1", "/categories", "/menu-items", "/menu-items/item_1", "/testimonials"]) {
         assert.equal(isCafeAdminPath(path), true, `${path} should route to the panel`);
     }
-    for (const path of ["/home", "/about", "/cafe", "/cafe/menu", "/rooms", "/contact", "/admin"]) {
+    for (const path of ["/", "/home", "/about", "/cafe", "/cafe/menu", "/rooms", "/contact", "/admin"]) {
         assert.equal(isCafeAdminPath(path), false, `${path} should route to the public site`);
     }
 });

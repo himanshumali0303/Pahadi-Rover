@@ -2,8 +2,8 @@ import { createElement } from "react";
 import { Helmet } from "react-helmet-async";
 import { DEFAULT_META } from "@/lib/defaultMeta";
 
-// Same template the root layout used in Next.js: `%s | Pahadi Rover`.
-const TITLE_SUFFIX = " | Pahadi Rover";
+// Same template the root layout used in Next.js: `%s | Pahadi Rovers`.
+const TITLE_SUFFIX = " | Pahadi Rovers";
 
 // Next resolved `openGraph.images` against metadataBase (which defaulted to the
 // dev origin), so the rendered tag was absolute. Reproduce that at runtime.
@@ -40,7 +40,7 @@ function twitterImageTags(image) {
 
 // Reproduces how Next.js merged the root layout `metadata` export with each
 // page's: the page wins for every top-level key it declares, `title` goes
-// through the `%s | Pahadi Rover` template, and an `openGraph`/`twitter`
+// through the `%s | Pahadi Rovers` template, and an `openGraph`/`twitter`
 // object from a page replaces the root one outright.
 //
 // Everything is flattened into a single array of tags rendered by one

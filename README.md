@@ -1,6 +1,6 @@
-# Pahadi Rover
+# Pahadi Rovers
 
-A modern, mobile-responsive website for **Pahadi Rover** — a café and hotel/stay property in the hills of Himachal Pradesh.
+A modern, mobile-responsive website for **Pahadi Rovers** — a café and hotel/stay property in the hills of Himachal Pradesh.
 
 Built with **React 19 + Vite**, **JavaScript (JSX)** and **Tailwind CSS v4**.
 

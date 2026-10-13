@@ -5,6 +5,7 @@ import {
     FolderTree,
     LayoutDashboard,
     Menu,
+    MessageSquareQuote,
     Store,
     UtensilsCrossed,
     X,
@@ -26,11 +27,16 @@ const MENU_ITEMS = [
     { to: PATHS.menuItems, label: "Menu Items", icon: UtensilsCrossed },
 ];
 
+const CONTENT_ITEMS = [
+    { to: PATHS.testimonials, label: "Testimonials", icon: MessageSquareQuote },
+];
+
 const PAGE_TITLES = {
     [PATHS.dashboard]: "Dashboard",
     [PATHS.cafes]: "Cafes",
     [PATHS.categories]: "Categories",
     [PATHS.menuItems]: "Menu Items",
+    [PATHS.testimonials]: "Testimonials",
 };
 
 function pageTitle(pathname) {
@@ -77,6 +83,20 @@ function SidebarContent({ onNavigate }) {
                 </p>
                 <ul className="mt-1 space-y-1">
                     {MENU_ITEMS.map((item) => (
+                        <li key={item.to}>
+                            <NavLink to={item.to} end={item.end} onClick={onNavigate} className={navItemClasses}>
+                                <item.icon className="h-4.5 w-4.5 shrink-0" aria-hidden="true" />
+                                {item.label}
+                            </NavLink>
+                        </li>
+                    ))}
+                </ul>
+
+                <p className="mt-6 px-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-inverse/40">
+                    Content
+                </p>
+                <ul className="mt-1 space-y-1">
+                    {CONTENT_ITEMS.map((item) => (
                         <li key={item.to}>
                             <NavLink to={item.to} end={item.end} onClick={onNavigate} className={navItemClasses}>
                                 <item.icon className="h-4.5 w-4.5 shrink-0" aria-hidden="true" />

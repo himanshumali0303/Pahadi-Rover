@@ -14,7 +14,7 @@
 }
 
 /* ==========================================================================
-   Pahadi Rover design tokens
+   Pahadi Rovers design tokens
 
    Every component reads from these tokens — no hardcoded brand hex values.
    Source of truth for the palette and the four category mappings.

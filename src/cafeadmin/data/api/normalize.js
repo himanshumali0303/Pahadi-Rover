@@ -5,7 +5,7 @@
 // real API differs — nothing else in the panel should care about payload shape.
 //
 // Assumed contract (documented in src/cafeadmin/data/api/README-ish comments):
-//   * Endpoints:   GET/POST/PATCH/DELETE /cafes, /categories, /menu-items
+//   * Endpoints:   GET/POST/PATCH/DELETE /cafes, /categories, /menu-items, /testimonials
 //   * List shape:  a bare JSON array, or { results: [...] } / { data: [...] }
 //   * Field names: identical to the internal model (camelCase)
 //   * Prices:      integer minor units (paise), matching the internal model
@@ -94,6 +94,20 @@ export function toMenuItem(raw = {}) {
     };
 }
 
+export function toTestimonial(raw = {}) {
+    const rating = Number(raw.rating ?? raw.stars);
+    return {
+        id: str(raw.id),
+        name: str(raw.name ?? raw.author),
+        location: str(raw.location),
+        quote: str(raw.quote ?? raw.content ?? raw.review),
+        rating: Number.isFinite(rating) ? Math.min(5, Math.max(1, Math.round(rating))) : 5,
+        context: str(raw.context ?? raw.stay_type),
+        createdAt: str(raw.createdAt ?? raw.created_at),
+        updatedAt: str(raw.updatedAt ?? raw.updated_at),
+    };
+}
+
 export function toCafeList(payload) {
     return list(payload).map(toCafe);
 }
@@ -104,6 +118,10 @@ export function toCategoryList(payload) {
 
 export function toMenuItemList(payload) {
     return list(payload).map(toMenuItem);
+}
+
+export function toTestimonialList(payload) {
+    return list(payload).map(toTestimonial);
 }
 
 /** Internal model -> request body (camelCase, minor units). */
@@ -154,5 +172,15 @@ export function toMenuItemPayload(input = {}) {
         isFeatured: input.isFeatured,
         status: input.status,
         displayOrder: input.displayOrder,
+    };
+}
+
+export function toTestimonialPayload(input = {}) {
+    return {
+        name: input.name,
+        location: input.location,
+        quote: input.quote,
+        rating: input.rating,
+        context: input.context,
     };
 }

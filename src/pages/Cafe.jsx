@@ -6,7 +6,7 @@ import { BookingCTA } from "@/components/BookingCTA";
 import { ArrowRightIcon, CoffeeIcon } from "@/components/Icons";
 export const META = {
     title: "CafÃ©",
-    description: "Good coffee, tea, snacks, meals and local-inspired food at the Pahadi Rover cafÃ© in the hills of Himachal Pradesh.",
+    description: "Good coffee, tea, snacks, meals and local-inspired food at the Pahadi Rovers cafÃ© in the hills of Himachal Pradesh.",
     alternates: {
         canonical: "/cafe",
     },
@@ -35,7 +35,7 @@ const MENU = [
 ];
 export default function CafePage() {
     return (<>
-      <PageHero eyebrow="The CafÃ©" title="Good Coffee. Good Food. Mountain Views." subtitle="The heart of Pahadi Rover â€” a warm space to sit back, sip something good and watch the mountains." image="/cafe/cafe-02.jpg" imageAlt="Inside the cafÃ© at Pahadi Rover"/>
+      <PageHero eyebrow="The CafÃ©" title="Good Coffee. Good Food. Mountain Views." subtitle="The heart of Pahadi Rovers â€” a warm space to sit back, sip something good and watch the mountains." image="/cafe/cafe-02.jpg" imageAlt="Inside the cafÃ© at Pahadi Rovers"/>
 
       <section className="py-16 sm:py-24">
         <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
@@ -47,7 +47,7 @@ export default function CafePage() {
               A space for slow mornings
             </h2>
             <p className="mt-5 leading-relaxed text-muted sm:text-lg">
-              Some stops are made for rushing. Pahadi Rover isn&apos;t one of them.
+              Some stops are made for rushing. Pahadi Rovers isn&apos;t one of them.
               Sit by the window, order coffee or chai, and let the conversation
               and the views do their thing.
             </p>
@@ -80,7 +80,7 @@ export default function CafePage() {
           <Reveal delay={100}>
             <div className="grid gap-4">
               <div className="overflow-hidden rounded-3xl">
-                <img src="/cafe/cafe-01.jpg" alt="The cafÃ© at Pahadi Rover" width={720} height={480} className="aspect-[3/2] w-full object-cover"
+                <img src="/cafe/cafe-01.jpg" alt="The cafÃ© at Pahadi Rovers" width={720} height={480} className="aspect-[3/2] w-full object-cover"
         loading="lazy"/>
               </div>
               <div className="grid grid-cols-2 gap-4">

@@ -79,10 +79,10 @@ export function Footer() {
           <div>
             <p className={headingClass}>Follow Us</p>
             {showSocial ? (<div className="mt-4 flex gap-3">
-                {isConfigured(SITE.instagramUrl) ? (<a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Pahadi Rover on Instagram" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink-inverse/20 text-ink-inverse/80 transition-colors hover:border-cafe hover:text-cafe focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cafe">
+                {isConfigured(SITE.instagramUrl) ? (<a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Pahadi Rovers on Instagram" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink-inverse/20 text-ink-inverse/80 transition-colors hover:border-cafe hover:text-cafe focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cafe">
                     <InstagramIcon />
                   </a>) : null}
-                {isConfigured(SITE.facebookUrl) ? (<a href={SITE.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Pahadi Rover on Facebook" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink-inverse/20 text-ink-inverse/80 transition-colors hover:border-cafe hover:text-cafe focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cafe">
+                {isConfigured(SITE.facebookUrl) ? (<a href={SITE.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Pahadi Rovers on Facebook" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink-inverse/20 text-ink-inverse/80 transition-colors hover:border-cafe hover:text-cafe focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cafe">
                     <FacebookIcon />
                   </a>) : null}
               </div>) : (<p className="mt-4 text-sm text-ink-inverse/70">
@@ -95,7 +95,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 border-t border-ink-inverse/10 pt-6 text-center text-xs text-ink-inverse/50">
-          © {new Date().getFullYear()} Pahadi Rover. Made with love in the
+          © {new Date().getFullYear()} Pahadi Rovers. Made with love in the
           hills.
         </div>
       </div>

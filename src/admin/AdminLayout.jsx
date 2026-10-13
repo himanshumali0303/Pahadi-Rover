@@ -81,7 +81,7 @@ function SidebarContent({ onNavigate }) {
 /**
  * Admin shell: ink sidebar on desktop, slide-down drawer on mobile. Built from
  * the site's own tokens (ink sidebar, snow canvas, pahadi accents) so the
- * management area reads as part of Pahadi Rover — not a separate dashboard.
+ * management area reads as part of Pahadi Rovers — not a separate dashboard.
  */
 export function AdminLayout() {
   const [drawerOpen, setDrawerOpen] = useState(false);

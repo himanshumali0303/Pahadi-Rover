@@ -2,7 +2,7 @@
 // and an in-memory Map everywhere else (SSR / Node tests). The whole app talks
 // to repositories, never to this module directly.
 
-import { createSeedDatabase } from "./seed.js";
+import { createSeedDatabase, createSeedTestimonials } from "./seed.js";
 
 const STORAGE_KEY = "cafeadmin.db.v1";
 
@@ -50,6 +50,11 @@ export function readDatabase() {
         try {
             const parsed = JSON.parse(raw);
             if (parsed && Array.isArray(parsed.cafes) && Array.isArray(parsed.categories) && Array.isArray(parsed.menuItems)) {
+                // Migrate databases written before testimonials existed: seed them
+                // so the owner sees edit-ready samples instead of an empty page.
+                if (!Array.isArray(parsed.testimonials)) {
+                    parsed.testimonials = createSeedTestimonials();
+                }
                 return parsed;
             }
         } catch {

@@ -23,7 +23,7 @@ export function LocationSection() {
     return (<section id="location" className="scroll-mt-24 bg-mist/60 py-16 sm:py-24">
       <Container>
         <Reveal>
-          <SectionHeading align="left" eyebrow="Find Us" title="Find Your Way to Pahadi Rover" subtitle={mapAvailable
+          <SectionHeading align="left" eyebrow="Find Us" title="Find Your Way to Pahadi Rovers" subtitle={mapAvailable
             ? "Tap the map to open it in Google Maps — from there you can get directions, share the pin or switch to satellite view."
             : "Nestled in the hills of Himachal Pradesh. A map and directions will appear here once the property address is confirmed."}/>
         </Reveal>
@@ -43,7 +43,7 @@ export function LocationSection() {
                     <MapPinIcon className="h-6 w-6"/>
                   </div>
                   <div>
-                    <p className="font-semibold text-text">Pahadi Rover</p>
+                    <p className="font-semibold text-text">Pahadi Rovers</p>
                     {address ? (<p className="mt-1 text-sm text-muted">{address}</p>) : (<p className="mt-1 text-sm text-muted">
                         Address details will be shared here soon.
                       </p>)}

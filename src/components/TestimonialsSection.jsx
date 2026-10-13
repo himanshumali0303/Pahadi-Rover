@@ -1,15 +1,17 @@
+import { useMemo } from "react";
 import { Container } from "@/components/Container";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import { QuoteIcon, StarIcon } from "@/components/Icons";
-import { getTestimonialRating, testimonials, } from "@/data/testimonials";
+import { getPublishedTestimonials, getTestimonialRating } from "@/data/testimonials";
 import { getTestimonials } from "@/api/testimonials";
 import { mapTestimonialRecord } from "@/api/normalize";
 import { useLiveList } from "@/hooks/useApi";
 const MAX_RATING = 5;
 export function TestimonialsSection({ showHeading = true, }) {
-    const live = useLiveList(getTestimonials, mapTestimonialRecord, testimonials);
-    const items = live.live ? live.items : testimonials;
+    const { items: published, fromAdmin } = useMemo(() => getPublishedTestimonials(), []);
+    const live = useLiveList(getTestimonials, mapTestimonialRecord, published);
+    const items = live.live ? live.items : published;
     return (<section id="testimonials" className="scroll-mt-24 py-16 sm:py-24">
       <Container>
         {showHeading ? (<SectionHeading eyebrow="Guest Stories" title="What our guests say" subtitle="A few words from the people who stayed with us and came back."/>) : null}
@@ -47,7 +49,7 @@ export function TestimonialsSection({ showHeading = true, }) {
         })}
         </ul>
 
-        {!live.live ? (
+        {!live.live && !fromAdmin ? (
         <p className="mt-10 text-center text-xs text-muted">
           Sample reviews for layout preview — the owner&apos;s real guest feedback
           will be published here.

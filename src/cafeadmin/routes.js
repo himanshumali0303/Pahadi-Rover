@@ -1,5 +1,6 @@
-// Route table for the Cafe Management panel. The panel is the default
-// application, so it owns the app root plus the four module paths below.
+// Route table for the Cafe Management panel. The panel is reachable only on
+// its own module paths below; the app root belongs to the public marketing
+// site, so it is deliberately not treated as a cafe-admin path.
 
 export const CAFE_ADMIN_BASE = "";
 
@@ -11,11 +12,11 @@ export const PATHS = {
     categories: "/categories",
     menuItems: "/menu-items",
     menuItem: (id) => `/menu-items/${id}`,
+    testimonials: "/testimonials",
 };
 
-const ADMIN_PATHS = [PATHS.dashboard, PATHS.cafes, PATHS.categories, PATHS.menuItems];
+const ADMIN_PATHS = [PATHS.dashboard, PATHS.cafes, PATHS.categories, PATHS.menuItems, PATHS.testimonials];
 
 export function isCafeAdminPath(pathname = "") {
-    if (pathname === "/") return true;
     return ADMIN_PATHS.some((base) => pathname === base || pathname.startsWith(`${base}/`));
 }

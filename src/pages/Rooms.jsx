@@ -19,7 +19,7 @@ import { buildRoomEnquiry, buildWhatsAppUrl, hasWhatsApp } from "@/lib/whatsapp"
 export const META = {
   title: "Rooms & Stay",
   description:
-    "Comfortable rooms at Pahadi Rover in the hills — see every photo of each room, its facilities and what's included, and ask about availability.",
+    "Comfortable rooms at Pahadi Rovers in the hills — see every photo of each room, its facilities and what's included, and ask about availability.",
   alternates: {
     canonical: "/rooms",
   },

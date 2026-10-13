@@ -40,11 +40,11 @@ export function MapEmbed() {
             </span>
           </div>) : null}
 
-        <iframe src={embedUrl} title="Map showing the location of Pahadi Rover in Himachal Pradesh" loading="lazy" referrerPolicy="no-referrer-when-downgrade" onLoad={() => setLoaded(true)} className={`absolute inset-0 h-full w-full border-0 transition-opacity duration-500 ${loaded ? "opacity-100" : "opacity-0"}`}/>
+        <iframe src={embedUrl} title="Map showing the location of Pahadi Rovers in Himachal Pradesh" loading="lazy" referrerPolicy="no-referrer-when-downgrade" onLoad={() => setLoaded(true)} className={`absolute inset-0 h-full w-full border-0 transition-opacity duration-500 ${loaded ? "opacity-100" : "opacity-0"}`}/>
 
         {/* Captures every tap, which is what turns "click the map" into
             "open Google Maps". */}
-        <a href={mapsUrl} target="_blank" rel="noopener noreferrer" aria-label="Open the location of Pahadi Rover in Google Maps" className="group absolute inset-0 z-20 cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-snow">
+        <a href={mapsUrl} target="_blank" rel="noopener noreferrer" aria-label="Open the location of Pahadi Rovers in Google Maps" className="group absolute inset-0 z-20 cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-snow">
           <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-ink/0 transition-colors duration-300 group-hover:bg-ink/25 group-focus-visible:bg-ink/25"/>
           <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center p-4">
             <span className="inline-flex translate-y-2 items-center gap-2 rounded-full bg-snow px-4 py-2.5 text-sm font-semibold text-pahadi opacity-0 shadow-lg transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">

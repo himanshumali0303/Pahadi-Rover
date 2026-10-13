@@ -1,8 +1,19 @@
-import { BedIcon, CoffeeIcon, ConciergeBellIcon, ParkingIcon, UtensilsCrossedIcon, WifiIcon, } from "@/components/Icons";
-// The six facilities a guest looks for before booking, in the order they
-// usually ask about them. Each is a single line of text on purpose — the
-// badge does the recognising, the title does the naming, and the card stays
-// short enough that the three-column grid lines up.
+import {
+    BathIcon,
+    BedIcon,
+    CigaretteOffIcon,
+    CoffeeIcon,
+    ConciergeBellIcon,
+    MountainIcon,
+    PawIcon,
+    UsersIcon,
+    UtensilsCrossedIcon,
+    WifiIcon,
+} from "@/components/Icons";
+// The ten facilities a guest looks for before booking. Each entry drives one
+// card: the icon sits in the green badge, the title does the naming. Keep it
+// data-only so the layout is rendered from this array and new facilities can
+// be added without touching the component.
 export const facilities = [
     {
         id: "best-rooms",
@@ -15,14 +26,9 @@ export const facilities = [
         title: "Free Wi-Fi",
     },
     {
-        id: "parking",
-        icon: ParkingIcon,
-        title: "Parking",
-    },
-    {
-        id: "breakfast",
-        icon: UtensilsCrossedIcon,
-        title: "Breakfast",
+        id: "non-smoking-rooms",
+        icon: CigaretteOffIcon,
+        title: "Non-Smoking Rooms",
     },
     {
         id: "room-service",
@@ -30,8 +36,33 @@ export const facilities = [
         title: "Room Service",
     },
     {
+        id: "family-rooms",
+        icon: UsersIcon,
+        title: "Family Rooms",
+    },
+    {
         id: "cafe-area",
         icon: CoffeeIcon,
         title: "Café Area",
+    },
+    {
+        id: "breakfast",
+        icon: UtensilsCrossedIcon,
+        title: "Breakfast",
+    },
+    {
+        id: "valley-views",
+        icon: MountainIcon,
+        title: "Valley Views",
+    },
+    {
+        id: "private-bathroom",
+        icon: BathIcon,
+        title: "Private Bathroom",
+    },
+    {
+        id: "pets-allowed",
+        icon: PawIcon,
+        title: "Pets Allowed",
     },
 ];

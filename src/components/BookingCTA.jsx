@@ -4,7 +4,7 @@ import { hasWhatsApp, buildWhatsAppUrl, generalEnquiryMessage } from "@/lib/what
 import { StayPlanner } from "@/components/StayPlanner";
 export function BookingCTA() {
     return (<section className="relative isolate overflow-hidden">
-      <img src="/views/view-05.jpg" alt="Evening light on the ridges from Pahadi Rover" className="absolute inset-0 h-full w-full object-cover" loading="lazy"/>
+      <img src="/views/view-05.jpg" alt="Evening light on the ridges from Pahadi Rovers" className="absolute inset-0 h-full w-full object-cover" loading="lazy"/>
       <div className="absolute inset-0 bg-ink/75" aria-hidden="true"/>
       <Container className="relative z-10 py-20 sm:py-28">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">

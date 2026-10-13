@@ -11,7 +11,7 @@ import { ArrowRightIcon } from "@/components/Icons";
 import { atAGlance, story, values, } from "@/data/about";
 import { galleryImages } from "@/data/gallery";
 import { isConfigured } from "@/data/site";
-const ABOUT_DESCRIPTION = "The story behind Pahadi Rover â€” a small mountain cafÃ© and stay in Himachal Pradesh, and the things we care about running it.";
+const ABOUT_DESCRIPTION = "The story behind Pahadi Rovers â€” a small mountain cafÃ© and stay in Himachal Pradesh, and the things we care about running it.";
 export const META = {
     title: "About Us",
     description: ABOUT_DESCRIPTION,
@@ -21,13 +21,13 @@ export const META = {
     // Set per page so the share card matches the page, instead of inheriting the
     // homepage title and photo from the root layout.
     openGraph: {
-        title: "About Pahadi Rover | CafÃ© & Stay in Himachal Pradesh",
+        title: "About Pahadi Rovers | CafÃ© & Stay in Himachal Pradesh",
         description: ABOUT_DESCRIPTION,
         url: "/about",
     },
     twitter: {
         card: "summary_large_image",
-        title: "About Pahadi Rover | CafÃ© & Stay in Himachal Pradesh",
+        title: "About Pahadi Rovers | CafÃ© & Stay in Himachal Pradesh",
         description: ABOUT_DESCRIPTION,
     },
 };
@@ -37,7 +37,7 @@ const HIGHLIGHTS = galleryImages.slice(0, 3);
 export default function AboutPage() {
     const glance = atAGlance.filter((item) => isConfigured(item.value));
     return (<>
-      <PageHero eyebrow="About Us" title="A small café and stay in the hills" subtitle="Built around one idea — the best days in the mountains shouldn't be spent driving between places." image="/cafe/cafe-01.jpg" imageAlt="The property at Pahadi Rover"/>
+      <PageHero eyebrow="About Us" title="A small café and stay in the hills" subtitle="Built around one idea — the best days in the mountains shouldn't be spent driving between places." image="/cafe/cafe-01.jpg" imageAlt="The property at Pahadi Rovers"/>
 
       {/* Our story */}
       <section className="py-16 sm:py-24">

@@ -18,6 +18,9 @@ import {
     toMenuItem,
     toMenuItemList,
     toMenuItemPayload,
+    toTestimonial,
+    toTestimonialList,
+    toTestimonialPayload,
 } from "./normalize.js";
 
 function flattenValue(value) {
@@ -136,6 +139,25 @@ const menuItems = {
     },
 };
 
+const testimonials = {
+    async list() {
+        return toTestimonialList(await http("GET", "/testimonials"));
+    },
+    async get(id) {
+        return toTestimonial(await http("GET", `/testimonials/${encodeURIComponent(id)}`));
+    },
+    async create(input) {
+        return toTestimonial(await http("POST", "/testimonials", { data: toTestimonialPayload(input) }));
+    },
+    async update(id, input) {
+        return toTestimonial(await http("PATCH", `/testimonials/${encodeURIComponent(id)}`, { data: toTestimonialPayload(input) }));
+    },
+    async remove(id) {
+        await http("DELETE", `/testimonials/${encodeURIComponent(id)}`);
+        return true;
+    },
+};
+
 export function createApiRepositories() {
-    return { cafes, categories, menuItems };
+    return { cafes, categories, menuItems, testimonials };
 }

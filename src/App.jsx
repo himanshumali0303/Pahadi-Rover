@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
@@ -65,6 +65,7 @@ function PublicShell() {
       <Navbar />
       <main id="main">
         <Routes>
+          <Route path="/" element={<Navigate to="/home" replace />} />
           <Route path="/home" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/cafe" element={<Cafe />} />
@@ -107,10 +108,11 @@ function AdminShell() {
 
 function AppShell() {
   const { pathname } = useLocation();
-  // The Cafe Management panel is the default application: it owns the root
-  // route (/ redirects to /dashboard) plus /cafes, /categories and /menu-items.
-  // It renders its own providers, layout and data layer, independent of the
-  // public marketing site and the authenticated /admin area.
+  // The public marketing site owns the root route (with "/" redirecting to
+  // /home). The Cafe Management panel is reachable only at its own paths
+  // (/dashboard, /cafes, /categories, /menu-items); it renders its own
+  // providers, layout and data layer, independent of the public site and the
+  // authenticated /admin area.
   if (isCafeAdminPath(pathname)) return <CafeAdminApp />;
   const isAdmin = pathname.startsWith("/admin");
   return isAdmin ? <AdminShell /> : <PublicShell />;

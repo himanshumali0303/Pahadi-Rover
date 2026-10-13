@@ -3,7 +3,7 @@ import { MenuList } from "@/components/MenuList";
 import { BookingCTA } from "@/components/BookingCTA";
 export const META = {
     title: "Menu",
-    description: "The Pahadi Rover cafÃ© menu â€” coffee, chai, bakery, snacks and local-inspired meals, cooked to order in the hills of Himachal Pradesh.",
+    description: "The Pahadi Rovers cafÃ© menu â€” coffee, chai, bakery, snacks and local-inspired meals, cooked to order in the hills of Himachal Pradesh.",
     alternates: {
         canonical: "/cafe/menu",
     },

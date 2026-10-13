@@ -400,6 +400,82 @@ const menuItems = {
     },
 };
 
+// ---------------------------------------------------------------------------
+// Testimonials
+// ---------------------------------------------------------------------------
+
+function normalizeTestimonial(input = {}) {
+    const rating = Number(input.rating);
+    return {
+        name: clean(input.name),
+        location: clean(input.location),
+        quote: clean(input.quote),
+        rating: Number.isFinite(rating) ? Math.min(5, Math.max(1, Math.round(rating))) : 5,
+        context: clean(input.context),
+    };
+}
+
+function validateTestimonial(data) {
+    const errors = {};
+    if (!data.name) errors.name = "Name is required.";
+    else if (data.name.length < 2) errors.name = "Name looks too short.";
+    if (!data.quote) errors.quote = "A review is required.";
+    else if (data.quote.length < 10) errors.quote = "The review looks too short.";
+    return errors;
+}
+
+const testimonials = {
+    async list() {
+        await delay();
+        const db = readDatabase();
+        return clone(db.testimonials).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+    },
+
+    async get(id) {
+        await delay();
+        const db = readDatabase();
+        const testimonial = db.testimonials.find((t) => t.id === id);
+        if (!testimonial) throw new NotFoundError("That testimonial could not be found.");
+        return clone(testimonial);
+    },
+
+    async create(input) {
+        await delay();
+        const db = readDatabase();
+        const data = normalizeTestimonial(input);
+        const errors = validateTestimonial(data);
+        if (Object.keys(errors).length) throw new ValidationError(errors);
+        const stamp = now();
+        const testimonial = { id: createId("test"), ...data, createdAt: stamp, updatedAt: stamp };
+        db.testimonials.push(testimonial);
+        writeDatabase(db);
+        return clone(testimonial);
+    },
+
+    async update(id, input) {
+        await delay();
+        const db = readDatabase();
+        const existing = db.testimonials.find((t) => t.id === id);
+        if (!existing) throw new NotFoundError("That testimonial could not be found.");
+        const data = normalizeTestimonial({ ...existing, ...input });
+        const errors = validateTestimonial(data);
+        if (Object.keys(errors).length) throw new ValidationError(errors);
+        Object.assign(existing, data, { updatedAt: now() });
+        writeDatabase(db);
+        return clone(existing);
+    },
+
+    async remove(id) {
+        await delay();
+        const db = readDatabase();
+        const index = db.testimonials.findIndex((t) => t.id === id);
+        if (index === -1) throw new NotFoundError("That testimonial could not be found.");
+        db.testimonials.splice(index, 1);
+        writeDatabase(db);
+        return true;
+    },
+};
+
 export function createMockRepositories() {
-    return { cafes, categories, menuItems };
+    return { cafes, categories, menuItems, testimonials };
 }

@@ -6,9 +6,9 @@
 // automatically, so you never ship broken links.
 const envUrl = import.meta.env.VITE_SITE_URL;
 export const SITE = {
-    name: "Pahadi Rover",
+    name: "Pahadi Rovers",
     tagline: "Café • Stay • Mountains",
-    description: "Pahadi Rover is a cozy mountain café and stay offering comfortable rooms, good food and a peaceful Himalayan experience.",
+    description: "Pahadi Rovers is a cozy mountain café and stay offering comfortable rooms, good food and a peaceful Himalayan experience.",
     // [SITE URL] – the live website domain, e.g. "https://pahadirover.com".
     // Prefer setting VITE_SITE_URL as an environment variable instead.
     url: envUrl || "[SITE URL]",
@@ -54,7 +54,7 @@ export const LOCATION = {
     mapsDirectionsUrl: "",
     // Text-search fallback. Only used if BOTH coordinates are blank, so you
     // don't normally need to touch this.
-    placeQuery: "", // e.g. "Pahadi Rover, Kasauli"
+    placeQuery: "", // e.g. "Pahadi Rovers, Kasauli"
     mapHint: "A map with the exact location will appear here once the property address is available.",
     // "Getting here" list under the map. Replace each bracketed distance with the
     // real number once you've checked it from the property.

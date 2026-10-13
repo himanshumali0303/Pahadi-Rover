@@ -60,7 +60,7 @@ function orNotSpecified(value) {
 export function buildStayMessage(query) {
     const nights = countNights(query.checkIn, query.checkOut);
     const lines = [
-        "Hello Pahadi Rover, I'd like to check availability for a stay.",
+        "Hello Pahadi Rovers, I'd like to check availability for a stay.",
         "",
         `Check-in: ${orNotSpecified(formatDate(query.checkIn))}`,
         `Check-out: ${orNotSpecified(formatDate(query.checkOut))}`,

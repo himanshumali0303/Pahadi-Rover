@@ -8,6 +8,7 @@ import CafesPage from "./features/cafes/CafesPage.jsx";
 import CafeDetailPage from "./features/cafes/CafeDetailPage.jsx";
 import CategoriesPage from "./features/categories/CategoriesPage.jsx";
 import MenuItemsPage from "./features/menu-items/MenuItemsPage.jsx";
+import TestimonialsPage from "./features/testimonials/TestimonialsPage.jsx";
 import CafeAdminNotFound from "./CafeAdminNotFound.jsx";
 
 /**
@@ -28,6 +29,7 @@ export default function CafeAdminApp() {
                             <Route path="cafes/:cafeId" element={<CafeDetailPage />} />
                             <Route path="categories" element={<CategoriesPage />} />
                             <Route path="menu-items" element={<MenuItemsPage />} />
+                            <Route path="testimonials" element={<TestimonialsPage />} />
                             <Route path="*" element={<CafeAdminNotFound />} />
                         </Route>
                     </Routes>

@@ -48,7 +48,7 @@ export function Hero() {
 
       <Container className="relative z-10 pt-32 pb-24 text-center sm:pt-36">
         <p className="text-xs font-semibold uppercase tracking-[0.28em] text-ink-inverse/70 sm:text-sm">
-          Pahadi Rover — Café &amp; Stay in the Mountains
+          Pahadi Rovers — Café &amp; Stay in the Mountains
         </p>
 
         <h1 className="mx-auto mt-5 max-w-4xl font-display text-5xl font-extrabold tracking-tight text-ink-inverse sm:text-6xl md:text-7xl">

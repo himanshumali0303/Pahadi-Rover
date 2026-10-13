@@ -3,14 +3,14 @@ import { GallerySection } from "@/components/GallerySection";
 import { BookingCTA } from "@/components/BookingCTA";
 export const META = {
     title: "Gallery",
-    description: "Photos of the cafÃ©, rooms, views and property at Pahadi Rover in the hills of Himachal Pradesh.",
+    description: "Photos of the cafÃ©, rooms, views and property at Pahadi Rovers in the hills of Himachal Pradesh.",
     alternates: {
         canonical: "/gallery",
     },
 };
 export default function GalleryPage() {
     return (<>
-    <PageHero eyebrow="Gallery" title="Moments at Pahadi Rover" subtitle="The cafÃ©, the rooms and the views â€” a first look at what's waiting in the hills." image="/views/view-02.jpg" imageAlt="Hills beyond the valley"/>
+    <PageHero eyebrow="Gallery" title="Moments at Pahadi Rovers" subtitle="The cafÃ©, the rooms and the views â€” a first look at what's waiting in the hills." image="/views/view-02.jpg" imageAlt="Hills beyond the valley"/>
       <GallerySection />
       <BookingCTA />
     </>);

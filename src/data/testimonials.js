@@ -1,6 +1,8 @@
 // Sample reviews used to preview the layout. They are fictional — replace them
 // with real guest feedback (and only then add `aggregateRating` to the JSON-LD,
 // since publishing invented review markup breaks Google's review policy).
+import { STORAGE_KEY } from "@/cafeadmin/data/mock/store.js";
+
 export const testimonials = [
     {
         id: "t-1",
@@ -53,4 +55,52 @@ export const testimonials = [
 ];
 export function getTestimonialRating(item) {
     return item.rating ?? 5;
+}
+
+/**
+ * Bridge to the Cafe Management panel's mock store.
+ *
+ * The panel persists mock data under `cafeadmin.db.v1` (localStorage). Reading
+ * the same key lets reviews the owner adds there show up on the public site
+ * without a backend, which is the whole point of mock mode.
+ *
+ * Scope: this only crosses over in the panel's MOCK mode. In API mode the panel
+ * writes to `VITE_CAFE_API_BASE_URL/testimonials`, so for those edits to appear
+ * publicly, point the public site's `VITE_API_BASE_URL` at the same backend
+ * (and route its `/testimonials` resource).
+ *
+ * The stored array is authoritative once it exists (even when empty): an owner
+ * who deletes every review should not silently fall back to the samples below.
+ * Only a browser that has never run the panel falls back to the samples.
+ */
+function readStoredTestimonials() {
+    if (typeof window === "undefined" || !window.localStorage) return null;
+    try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.testimonials)) return null;
+        return parsed.testimonials;
+    } catch {
+        return null;
+    }
+}
+
+function toPublicTestimonial(record) {
+    const rating = Number(record?.rating);
+    return {
+        id: record?.id,
+        name: record?.name ?? "",
+        location: record?.location ?? "",
+        quote: record?.quote ?? "",
+        rating: Number.isFinite(rating) && rating >= 1 ? Math.min(5, Math.round(rating)) : 5,
+        context: record?.context ?? "",
+    };
+}
+
+/** Testimonials to render publicly, plus whether they came from the panel. */
+export function getPublishedTestimonials() {
+    const stored = readStoredTestimonials();
+    if (!stored) return { items: testimonials, fromAdmin: false };
+    return { items: stored.map(toPublicTestimonial), fromAdmin: true };
 }

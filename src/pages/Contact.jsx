@@ -8,7 +8,7 @@ import { SITE, isConfigured } from "@/data/site";
 import { hasWhatsApp, buildWhatsAppUrl, generalEnquiryMessage } from "@/lib/whatsapp";
 export const META = {
     title: "Contact & Bookings",
-    description: "Enquire about a stay at Pahadi Rover. Send a room enquiry or reach out on WhatsApp, phone or email.",
+    description: "Enquire about a stay at Pahadi Rovers. Send a room enquiry or reach out on WhatsApp, phone or email.",
     alternates: {
         canonical: "/contact",
     },

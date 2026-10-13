@@ -51,6 +51,76 @@ function item(cafeId, categoryId, seed) {
     };
 }
 
+/**
+ * Site-wide guest testimonials (they describe the property, not one cafe).
+ * These mirror the published sample reviews in src/data/testimonials.js so the
+ * panel starts with realistic content the owner can edit.
+ */
+export function createSeedTestimonials() {
+    return [
+        {
+            id: "t-1",
+            name: "Ananya Sharma",
+            location: "New Delhi",
+            quote: "We came for two nights and ended up extending by one. The room was quiet, the view was unreal, and the chai downstairs is now something I think about weekly.",
+            rating: 5,
+            context: "Stayed with family",
+            createdAt: T(34),
+            updatedAt: T(30),
+        },
+        {
+            id: "t-2",
+            name: "Rohan Mehta",
+            location: "Bengaluru",
+            quote: "Perfect stop on our drive to Manali. Clean rooms, genuinely good coffee, and they let us keep our bags while we went walking. No fuss at all.",
+            rating: 5,
+            context: "Stayed for a night",
+            createdAt: T(28),
+            updatedAt: T(28),
+        },
+        {
+            id: "t-3",
+            name: "Priya & Amit Nair",
+            location: "Chandigarh",
+            quote: "Booked the family stay for six of us. Plenty of space, the food was fresh and simple, and the staff made the kids feel at home. We are already planning to return.",
+            rating: 5,
+            context: "Group of six",
+            createdAt: T(21),
+            updatedAt: T(19),
+        },
+        {
+            id: "t-4",
+            name: "Karan Thakur",
+            location: "Delhi",
+            quote: "The slow pace is the whole point. No loud music, no rush — just hills, good food and a comfortable bed. Exactly what I needed after a long week.",
+            rating: 4,
+            context: "Stayed solo",
+            createdAt: T(15),
+            updatedAt: T(15),
+        },
+        {
+            id: "t-5",
+            name: "Meera Joshi",
+            location: "Pune",
+            quote: "The Siddu was the highlight of our trip. Ask for it if you have not had it before. Staff is warm and the location is beautiful.",
+            rating: 5,
+            context: "Visited the café",
+            createdAt: T(9),
+            updatedAt: T(8),
+        },
+        {
+            id: "t-6",
+            name: "Vikram Singh",
+            location: "Chandigarh",
+            quote: "Great for a long weekend with friends. Rooms are comfortable and honest — nothing fancy, just done well. Good Wi-Fi too, which mattered for us.",
+            rating: 4,
+            context: "Stayed with friends",
+            createdAt: T(4),
+            updatedAt: T(3),
+        },
+    ];
+}
+
 export function createSeedDatabase() {
     const cafe1 = "cafe_pahadi";
     const cafe2 = "cafe_roasters";
@@ -106,8 +176,8 @@ export function createSeedDatabase() {
     const cafes = [
         {
             id: cafe1,
-            name: "Pahadi Rover Café",
-            slug: "pahadi-rover-cafe",
+            name: "Pahadi Rovers Café",
+            slug: "pahadi-rovers-cafe",
             description: "The original hill café and stay — coffee, comfort food and slow mountain mornings.",
             logo: "",
             address: "Demo Property, Mountain Road, Kasauli, Himachal Pradesh 173204",
@@ -138,5 +208,5 @@ export function createSeedDatabase() {
         },
     ];
 
-    return { cafes, categories, menuItems };
+    return { cafes, categories, menuItems, testimonials: createSeedTestimonials() };
 }

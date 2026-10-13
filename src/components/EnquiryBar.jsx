@@ -26,7 +26,7 @@ function validPhone(value) {
 
 function buildMessage(values) {
     return [
-        "Hello Pahadi Rover, I would like to make an enquiry.",
+        "Hello Pahadi Rovers, I would like to make an enquiry.",
         "",
         `Name: ${values.name.trim()}`,
         `Phone: ${values.phone.trim()}`,

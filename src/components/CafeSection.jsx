@@ -21,7 +21,7 @@ export function CafeSection() {
             Good Coffee. Good Food. Mountain Views.
           </h2>
           <p className="mt-5 leading-relaxed text-muted sm:text-lg">
-            Our cafÃ© is the heart of Pahadi Rover â€” a warm, relaxed space to
+            Our cafÃ© is the heart of Pahadi Rovers â€” a warm, relaxed space to
             sip slow coffee, snack on simple food and let the mountain views do
             the talking.
           </p>

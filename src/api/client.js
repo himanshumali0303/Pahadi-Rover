@@ -1,4 +1,4 @@
-// Central API client for the Pahadi Rover backend.
+// Central API client for the Pahadi Rovers backend.
 //
 // A small fetch-based wrapper (deliberately dependency-free) that mirrors the
 // axios-style surface the service modules are written against:

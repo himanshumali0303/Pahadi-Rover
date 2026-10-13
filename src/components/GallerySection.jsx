@@ -34,7 +34,7 @@ export function GallerySection({ showHeading = true, }) {
         <div className="absolute inset-x-0 bottom-0">
           <Container className="pb-6 sm:pb-8">
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-cafe">
-              Pahadi Rover
+              Pahadi Rovers
             </p>
             <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-snow sm:text-3xl lg:text-4xl">
               What it looks like up here
@@ -44,7 +44,7 @@ export function GallerySection({ showHeading = true, }) {
       </div>
 
       <Container>
-        {showHeading ? (<SectionHeading eyebrow="Gallery" title="Moments at Pahadi Rover" subtitle="A glimpse of the café, the rooms and the views that greet you here."/>) : null}
+        {showHeading ? (<SectionHeading eyebrow="Gallery" title="Moments at Pahadi Rovers" subtitle="A glimpse of the café, the rooms and the views that greet you here."/>) : null}
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Filter gallery by category">
           {categories.map((category) => (<button key={category} type="button" aria-pressed={activeFilter === category} onClick={() => setFilter(category)} className={`rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pahadi ${activeFilter === category

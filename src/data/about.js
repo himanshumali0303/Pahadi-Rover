@@ -4,7 +4,7 @@ import { CoffeeIcon, HeartIcon, LeafIcon, MountainIcon } from "@/components/Icon
 // honest, low-key tone; the whole point of the About page is to sound like a
 // person rather than a brochure.
 export const story = [
-    "Pahadi Rover started with a simple problem: the best parts of the hills are spread far apart, and getting between them means long drives with nothing to look forward to in between.",
+    "Pahadi Rovers started with a simple problem: the best parts of the hills are spread far apart, and getting between them means long drives with nothing to look forward to in between.",
     "So we built a place that solves the in-between. A café that is good enough to linger in, and rooms upstairs for anyone who'd rather wake up here than drive back down the hill.",
 ];
 export const closingParagraph = "We don't try to be everything to everyone. Some guests stay one night and leave rested; others end up staying a week because there's nothing pressing them to leave. Both are fine.";
