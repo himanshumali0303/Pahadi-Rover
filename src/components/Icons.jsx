@@ -1,4 +1,4 @@
-import { ArrowRight as ArrowRightGlyph, Bath as BathGlyph, BedDouble as BedDoubleGlyph, CalendarDays as CalendarDaysGlyph, Check as CheckGlyph, ChevronDown as ChevronDownGlyph, CigaretteOff as CigaretteOffGlyph, Clock as ClockGlyph, Coffee as CoffeeGlyph, Compass as CompassGlyph, ConciergeBell as ConciergeBellGlyph, Heart as HeartGlyph, Leaf as LeafGlyph, Mail as MailGlyph, MapPin as MapPinGlyph, Menu as MenuGlyph, Mountain as MountainGlyph, Navigation as NavigationGlyph, PawPrint as PawPrintGlyph, Phone as PhoneGlyph, Quote as QuoteGlyph, SquareParking as SquareParkingGlyph, Star as StarGlyph, Users as UsersGlyph, UtensilsCrossed as UtensilsCrossedGlyph, Wifi as WifiGlyph, X as CloseGlyph, } from "lucide-react";
+import { ArrowRight as ArrowRightGlyph, Bath as BathGlyph, BedDouble as BedDoubleGlyph, CalendarDays as CalendarDaysGlyph, Check as CheckGlyph, ChevronDown as ChevronDownGlyph, ChevronLeft as ChevronLeftGlyph, ChevronRight as ChevronRightGlyph, CigaretteOff as CigaretteOffGlyph, Clock as ClockGlyph, Coffee as CoffeeGlyph, Compass as CompassGlyph, ConciergeBell as ConciergeBellGlyph, Heart as HeartGlyph, Leaf as LeafGlyph, Mail as MailGlyph, MapPin as MapPinGlyph, Menu as MenuGlyph, Mountain as MountainGlyph, Navigation as NavigationGlyph, PawPrint as PawPrintGlyph, Phone as PhoneGlyph, Quote as QuoteGlyph, SquareParking as SquareParkingGlyph, Star as StarGlyph, Users as UsersGlyph, UtensilsCrossed as UtensilsCrossedGlyph, Wifi as WifiGlyph, X as CloseGlyph, } from "lucide-react";
 /** Wraps a Lucide glyph, keeping the default size each call site relied on. */
 function lucideIcon(Glyph, { size, strokeWidth }) {
     function Icon({ className = size }) {
@@ -36,6 +36,14 @@ export const ArrowRightIcon = lucideIcon(ArrowRightGlyph, {
     strokeWidth: 2,
 });
 export const ChevronDownIcon = lucideIcon(ChevronDownGlyph, {
+    size: "h-5 w-5",
+    strokeWidth: 2,
+});
+export const ChevronLeftIcon = lucideIcon(ChevronLeftGlyph, {
+    size: "h-5 w-5",
+    strokeWidth: 2,
+});
+export const ChevronRightIcon = lucideIcon(ChevronRightGlyph, {
     size: "h-5 w-5",
     strokeWidth: 2,
 });

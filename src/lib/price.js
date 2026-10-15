@@ -5,9 +5,11 @@
 // Rules enforced here (per the brief):
 //   - Prices are shown in Indian locale: ₹2,499 (no decimals).
 //   - `per_night` -> "/ night", `per_person` -> "/ person".
-//   - The unit is NEVER inferred from the price or the room name.
-//   - A missing price OR a missing/unknown unit yields NO price (the caller
-//     shows "Price on request") — a missing value is never treated as zero.
+//   - The unit is NEVER inferred from the price or the room name. When the
+//     backend provides a price but no pricing unit, the amount is shown on its
+//     own (no invented "/ night").
+//   - A missing price yields NO price (the caller shows "Price on request") —
+//     a missing value is never treated as zero.
 
 const inr = new Intl.NumberFormat("en-IN", {
   style: "currency",
@@ -31,15 +33,16 @@ export function priceUnitLabel(unit) {
 }
 
 /**
- * Resolves the full price display. Returns null unless BOTH a valid amount and
- * a known unit are present, so the UI can honestly fall back to "Price on
- * request" instead of showing a bare or guessed number.
+ * Resolves the full price display. Returns null only when there is no valid
+ * amount, so the UI falls back to "Price on request" instead of treating a
+ * missing value as zero. When the amount exists but the pricing unit is absent
+ * or unknown, `unit` is null and the caller shows just the amount — a unit is
+ * never inferred.
  */
 export function priceDisplay({ price, priceUnit } = {}) {
   const amount = formatPrice(price);
-  const unit = priceUnitLabel(priceUnit);
-  if (!amount || !unit) return null;
-  return { amount, unit };
+  if (!amount) return null;
+  return { amount, unit: priceUnitLabel(priceUnit) };
 }
 
 /** The label shown whenever pricing data is incomplete. */

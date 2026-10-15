@@ -1,9 +1,10 @@
 import { PRICE_ON_REQUEST, priceDisplay } from "@/lib/price";
 
 /**
- * Reusable price display. Shows "₹2,499 / night" only when the backend
- * provides BOTH a valid price and a known pricing unit; otherwise it shows a
- * neutral "Price on request" — a missing price is never rendered as zero.
+ * Reusable price display. Shows the backend price ("₹2,499", plus "/ night" or
+ * "/ person" only when the unit is known). Falls back to a neutral "Price on
+ * request" when there is no price — a missing price is never rendered as zero,
+ * and a pricing unit is never inferred.
  */
 export function RoomPrice({ price, priceUnit, size = "md" }) {
   const display = priceDisplay({ price, priceUnit });
@@ -20,7 +21,9 @@ export function RoomPrice({ price, priceUnit, size = "md" }) {
       <span className={`font-display font-bold text-text ${amountClass}`}>
         {display.amount}
       </span>
-      <span className="text-sm font-medium text-muted">{display.unit}</span>
+      {display.unit ? (
+        <span className="text-sm font-medium text-muted">{display.unit}</span>
+      ) : null}
     </p>
   );
 }

@@ -81,35 +81,6 @@ export const ROOM_IMAGE_FIELDS = {
   isPrimary: "is_primary",
 };
 
-// PROPOSED server-side filter query parameter names. The backend owner has
-// stated filtering exists (max guests, bedrooms, bathrooms, min/max price) but
-// the exact query keys were not available to inspect — confirm these before
-// relying on them. They live here so a single edit updates the whole app.
-export const ROOM_FILTER_PARAMS = {
-  maxGuests: "max_guests",
-  bedrooms: "bedrooms",
-  bathrooms: "bathrooms",
-  minPrice: "min_price",
-  maxPrice: "max_price",
-};
-
-/** Maps the filter UI's state onto the (assumed) set of backend query params. */
-export function buildRoomFilterParams(filters = {}) {
-  const out = {};
-  const add = (state, value) => {
-    const numeric = Number(value);
-    if (Number.isFinite(numeric) && numeric > 0) {
-      out[ROOM_FILTER_PARAMS[state]] = numeric;
-    }
-  };
-  add("maxGuests", filters.maxGuests);
-  add("bedrooms", filters.bedrooms);
-  add("bathrooms", filters.bathrooms);
-  add("minPrice", filters.minPrice);
-  add("maxPrice", filters.maxPrice);
-  return out;
-}
-
 /** Builds the register payload from the form's { username, email, password, confirm }. */
 export function buildRegisterPayload({ username, email, password, confirm }) {
   return {

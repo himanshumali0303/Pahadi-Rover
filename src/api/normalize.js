@@ -158,13 +158,21 @@ export function mapRoomImageRecord(record) {
 }
 
 /**
- * Room record -> the public room shape. `facilities` and `images` are filled
- * in by the caller after fetching the per-room endpoints.
+ * Room record -> the public room shape. The rooms endpoints nest `facilities`
+ * and `images` inside each room, so both are mapped here directly (no per-room
+ * sub-requests). Only images with a usable `src` are kept.
  */
 export function mapRoomRecord(record) {
+  const facilities = Array.isArray(record?.facilities)
+    ? record.facilities.map(mapFacilityRecord).filter(Boolean)
+    : [];
+  const images = Array.isArray(record?.images)
+    ? record.images.map(mapRoomImageRecord).filter((image) => image.src)
+    : [];
   return {
     id: asId(record?.id),
     apiId: asId(record?.id),
+    slug: pick(record, ["slug"]) ?? "",
     name: pick(record, ["name", "title"]) ?? "",
     shortDescription:
       pick(record, ["short_description", "shortDescription", "summary"]) ??
@@ -174,14 +182,18 @@ export function mapRoomRecord(record) {
       pick(record, ["long_description", "longDescription"]) ??
       pick(record, ["short_description", "description"]) ??
       "",
-    facilities: [],
-    images: [],
+    facilities,
+    images,
     maxGuests: pick(record, ["max_guests", "maxGuests", "capacity"]),
     bedrooms: pick(record, ["bedrooms", "bedroom_count"]),
     bathrooms: pick(record, ["bathrooms", "bathroom_count"]),
+    bedType: pick(record, ["bed_type", "bedType", "bed"]),
     price: pick(record, ["price", "rate"]),
     priceUnit: pick(record, ["price_unit", "priceUnit", "rate_unit"]),
     breakfast: pick(record, ["breakfast", "breakfast_info"]),
     availabilityText: pick(record, ["availability_text", "availabilityText"]),
+    // Explicit boolean check: only a literal `true` counts as active, so a
+    // missing/garbage flag never accidentally exposes a hidden room.
+    isActive: (record?.is_active ?? record?.isactive) === true,
   };
 }

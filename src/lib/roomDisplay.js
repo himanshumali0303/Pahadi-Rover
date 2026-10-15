@@ -44,13 +44,15 @@ export function breakfastLabel(room) {
 }
 
 /**
- * Compact booking line: "Sleeps 2 · 1 Bedroom · 1 Bath · Breakfast". Only
+ * Compact booking line: "Sleeps 2 · Double bed · 1 Bedroom · 1 Bath". Only
  * fields actually present are included; returns "" when none are available.
  */
 export function roomSummary(room) {
   const parts = [];
   const guests = Number(room?.maxGuests);
   if (Number.isFinite(guests) && guests > 0) parts.push(`Sleeps ${guests}`);
+  const bedType = typeof room?.bedType === "string" ? room.bedType.trim() : "";
+  if (bedType) parts.push(bedType);
   const bedrooms = Number(room?.bedrooms);
   if (Number.isFinite(bedrooms) && bedrooms > 0) {
     parts.push(`${bedrooms} Bedroom${bedrooms === 1 ? "" : "s"}`);

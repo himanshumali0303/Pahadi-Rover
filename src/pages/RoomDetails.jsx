@@ -8,8 +8,7 @@ import { FacilityChips } from "@/components/FacilityChips";
 import { CheckAvailabilityModal } from "@/components/CheckAvailabilityModal";
 import { EmptyState, ErrorState } from "@/components/admin/StateViews";
 import { ArrowRightIcon } from "@/components/Icons";
-import { errorMessage, isApiConfigured } from "@/api/client";
-import { getRoomById } from "@/data/rooms";
+import { errorMessage } from "@/api/client";
 import { fetchRoomBundle, useAsync } from "@/hooks/useApi";
 import { galleryImagesOf, roomSummary } from "@/lib/roomDisplay";
 
@@ -34,25 +33,21 @@ function DetailsSkeleton() {
 }
 
 /**
- * Public room details. Fetches GET /api/rooms/<id>/ plus the room's facilities
- * and images. Falls back to the published static room when no backend is
- * configured (so the link still works in local/preview builds), and shows real
- * loading/error/not-found states otherwise — never a fabricated room.
+ * Public room details. The route param is the room SLUG (GET /api/rooms/<slug>/
+ * nests the room's facilities and images). Shows real loading/error/not-found
+ * states — never a fabricated room, and no static fallback.
  */
 export default function RoomDetails() {
   const { roomId } = useParams();
-  const configured = isApiConfigured();
   const [showAvailability, setShowAvailability] = useState(false);
 
   const { data, loading, error, reload } = useAsync(
     () => fetchRoomBundle(roomId),
-    { enabled: configured && Boolean(roomId) }
+    { enabled: Boolean(roomId) }
   );
 
-  const staticRoom = configured ? null : getRoomById(roomId);
-  const room = configured ? data : staticRoom;
+  const room = data ?? null;
   const summary = room ? roomSummary(room) : "";
-  const busy = configured && loading;
 
   return (
     <>
@@ -66,7 +61,7 @@ export default function RoomDetails() {
             All rooms
           </Link>
           <h1 className="mt-4 max-w-3xl font-display text-3xl font-semibold tracking-tight text-ink-inverse sm:text-4xl">
-            {busy ? "Room details" : room?.name || "Room details"}
+            {loading ? "Room details" : room?.name || "Room details"}
           </h1>
           {summary ? (
             <p className="mt-2 text-base text-ink-inverse/75">{summary}</p>
@@ -76,9 +71,9 @@ export default function RoomDetails() {
 
       <section className="py-12 sm:py-16">
         <Container>
-          {busy ? (
+          {loading ? (
             <DetailsSkeleton />
-          ) : error ? (
+          ) : error && error.status !== 404 ? (
             <ErrorState message={errorMessage(error)} onRetry={reload} />
           ) : !room ? (
             <EmptyState

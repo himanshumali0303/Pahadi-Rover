@@ -5,14 +5,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { isApiConfigured } from "@/api/client";
 import { getCafeMenu } from "@/api/menu";
-import { getRoom, getRooms, getRoomFacilities, getRoomImages } from "@/api/rooms";
-import { buildRoomFilterParams } from "@/api/schema";
-import {
-  extractList,
-  mapFacilityRecord,
-  mapRoomImageRecord,
-  mapRoomRecord,
-} from "@/api/normalize";
+import { getPublicRoom, getPublicRooms } from "@/api/roomsFeed";
+import { extractList } from "@/api/normalize";
 
 /**
  * Generic async resource: `fetcher` is called on mount (and on reload()), and
@@ -146,118 +140,52 @@ export function useCafeMenu() {
   return { categories: data ?? [], loading, error, reload };
 }
 
-/** Live rooms: each room's facilities + images fetched alongside the list. */
-export function useLiveRooms(fallbackRooms) {
-  const [state, setState] = useState({
-    rooms: fallbackRooms,
-    live: false,
-    loading: isApiConfigured(),
-  });
+/** GET /api/rooms/ -> the active rooms a customer should see. */
+export async function fetchRoomList() {
+  return getPublicRooms();
+}
+
+/** GET /api/rooms/<slug>/ -> one active room, or null when it is unpublished. */
+export async function fetchRoomBundle(slug) {
+  return getPublicRoom(slug);
+}
+
+/**
+ * Room listing state for the public rooms page. The rooms endpoint is public
+ * and unauthenticated, so this is always fetched (no configuration gate and no
+ * static fallback) and it exposes REAL loading / error / empty states — a
+ * failed request surfaces the error (with retry) rather than being masked by
+ * fabricated rooms. There is no client-side filtering: every active room is
+ * shown exactly as the API returns it.
+ */
+export function useRoomList() {
+  const [state, setState] = useState({ rooms: [], loading: true, error: null });
+  const [nonce, setNonce] = useState(0);
 
   useEffect(() => {
-    if (!isApiConfigured()) return undefined;
     let cancelled = false;
     (async () => {
       try {
         const rooms = await fetchRoomList();
-        if (cancelled) return;
-        if (rooms.length === 0) {
-          setState((prev) => ({ ...prev, loading: false }));
-          return;
-        }
-        setState({ rooms, live: true, loading: false });
-      } catch {
-        if (!cancelled) setState((prev) => ({ ...prev, loading: false }));
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  return state;
-}
-
-/** Maps one raw room record and attaches its facilities and images. */
-async function enrichRoom(record) {
-  const room = mapRoomRecord(record);
-  const [facilities, images] = await Promise.allSettled([
-    getRoomFacilities(room.apiId),
-    getRoomImages(room.apiId),
-  ]);
-  if (facilities.status === "fulfilled") {
-    room.facilities = extractList(facilities.value).results
-      .map(mapFacilityRecord)
-      .filter(Boolean);
-  }
-  if (images.status === "fulfilled") {
-    room.images = extractList(images.value).results
-      .map(mapRoomImageRecord)
-      .filter((image) => image.src);
-  }
-  return room;
-}
-
-/** GET /api/rooms/ (+ optional filters) -> fully-enriched room records. */
-export async function fetchRoomList(params = {}) {
-  const { results } = extractList(await getRooms(params));
-  return Promise.all(results.map(enrichRoom));
-}
-
-/** GET /api/rooms/<id>/ + its facilities and images -> one enriched room. */
-export async function fetchRoomBundle(roomId) {
-  const response = await getRoom(roomId);
-  return enrichRoom(response.data);
-}
-
-/**
- * Room listing state for the public rooms page. When no backend is configured
- * the published static rooms are returned as-is. When one IS configured this
- * exposes REAL loading / error / empty states — a failed request surfaces the
- * error (with retry) rather than being masked by fallback content, and no
- * fabricated rooms are ever substituted.
- */
-export function useRoomList(fallbackRooms, filters = {}) {
-  const configured = isApiConfigured();
-  const key = JSON.stringify(buildRoomFilterParams(filters));
-  const [nonce, setNonce] = useState(0);
-  const [result, setResult] = useState(() =>
-    configured
-      ? { key: null, rooms: [], error: null }
-      : { key: "static", rooms: fallbackRooms, error: null }
-  );
-
-  useEffect(() => {
-    if (!configured) return undefined;
-    let cancelled = false;
-    const params = JSON.parse(key);
-    (async () => {
-      try {
-        const rooms = await fetchRoomList(params);
-        if (!cancelled) setResult({ key, rooms, error: null });
+        if (!cancelled) setState({ rooms, loading: false, error: null });
       } catch (error) {
-        if (!cancelled) setResult({ key, rooms: [], error });
+        if (!cancelled) setState({ rooms: [], loading: false, error });
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, [configured, key, nonce]);
+  }, [nonce]);
 
   const reload = useCallback(() => {
-    setResult((prev) => ({ ...prev, key: null }));
+    setState((prev) => ({ ...prev, loading: true, error: null }));
     setNonce((n) => n + 1);
   }, []);
 
-  if (!configured) {
-    return { rooms: fallbackRooms, loading: false, error: null, live: false, reload };
-  }
-  // Loading is derived: the current filter set has no matching result yet.
-  const loading = result.key !== key;
   return {
-    rooms: loading ? [] : result.rooms,
-    loading,
-    error: loading ? null : result.error,
+    rooms: state.rooms,
+    loading: state.loading,
+    error: state.error,
     live: true,
     reload,
   };
