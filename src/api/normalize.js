@@ -4,7 +4,7 @@
 // pagination, snake_case vs camelCase aliases) so pages receive ONE stable
 // shape. If the backend contract is confirmed to differ, fix it here only.
 
-import { mediaUrl } from "./client";
+import { mediaUrl } from "./client.js";
 
 /** Accepts a bare array or a paginated { results, count, next, previous } body. */
 export function extractList(response) {
@@ -85,12 +85,19 @@ export function mapTestimonialRecord(record) {
 
 /** Cafe item record -> the menu item shape. */
 export function mapCafeItemRecord(record) {
+  const images = Array.isArray(record?.images) ? record.images : [];
+  const primary =
+    images.find((image) => image?.is_primary === true) ?? images[0] ?? record;
   return {
     id: asId(record?.id),
     name: pick(record, ["name", "title"]) ?? "",
-    description: pick(record, ["description", "details"]),
+    description: pick(record, ["description", "details"]) ?? "",
     price: pick(record, ["price"]),
     tags: asArray(pick(record, ["tags", "labels"])),
+    image: readImage(primary),
+    // Explicit boolean check: only a literal `true` counts as available, so a
+    // missing/garbage flag never accidentally exposes an unavailable item.
+    isAvailable: (record?.is_available ?? record?.isavailable) === true,
   };
 }
 
@@ -102,8 +109,36 @@ export function mapCafeCategoryRecord(record, items = []) {
     apiId: asId(record?.id),
     name,
     blurb: pick(record, ["blurb", "description"]),
+    isActive: (record?.is_active ?? record?.isactive) === true,
     items: items.map(mapCafeItemRecord),
   };
+}
+
+/**
+ * Public menu payload -> promise of the customer-facing menu. The public
+ * categories endpoint already nests items inside each category, so a single
+ * request yields the whole menu. Accepts a bare array or a paginated
+ * { results: [...] } body (see extractList).
+ */
+export function mapCafeMenu(payload) {
+  return extractList({ data: payload }).results.map((record) =>
+    mapCafeCategoryRecord(record, Array.isArray(record?.items) ? record.items : [])
+  );
+}
+
+/**
+ * Keeps only what a customer should see: categories explicitly marked active,
+ * each carrying only items explicitly marked available. Categories left with
+ * no available items are dropped so the UI never renders an empty block.
+ */
+export function selectVisibleMenu(categories) {
+  return (Array.isArray(categories) ? categories : [])
+    .filter((category) => category.isActive === true)
+    .map((category) => ({
+      ...category,
+      items: category.items.filter((item) => item.isAvailable === true),
+    }))
+    .filter((category) => category.items.length > 0);
 }
 
 /** Room facility record -> plain facility string used by the public cards. */

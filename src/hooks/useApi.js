@@ -4,12 +4,11 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { isApiConfigured } from "@/api/client";
-import { getCategories, getCategoryItems } from "@/api/cafe";
+import { getCafeMenu } from "@/api/menu";
 import { getRoom, getRooms, getRoomFacilities, getRoomImages } from "@/api/rooms";
 import { buildRoomFilterParams } from "@/api/schema";
 import {
   extractList,
-  mapCafeCategoryRecord,
   mapFacilityRecord,
   mapRoomImageRecord,
   mapRoomRecord,
@@ -136,47 +135,15 @@ export function useLiveList(fetcher, mapper, fallback) {
   return state;
 }
 
-/** Live cafe menu: categories, with each category's items fetched in parallel. */
-export function useLiveMenu(fallbackCategories) {
-  const [state, setState] = useState({
-    categories: fallbackCategories,
-    live: false,
-    loading: isApiConfigured(),
-  });
-
-  useEffect(() => {
-    if (!isApiConfigured()) return undefined;
-    let cancelled = false;
-    (async () => {
-      try {
-        const { results } = extractList(await getCategories());
-        if (cancelled) return;
-        if (results.length === 0) {
-          setState((prev) => ({ ...prev, loading: false }));
-          return;
-        }
-        const categories = await Promise.all(
-          results.map(async (record) => {
-            let items = [];
-            try {
-              items = extractList(await getCategoryItems(record.id)).results;
-            } catch {
-              items = [];
-            }
-            return mapCafeCategoryRecord(record, items);
-          })
-        );
-        if (!cancelled) setState({ categories, live: true, loading: false });
-      } catch {
-        if (!cancelled) setState((prev) => ({ ...prev, loading: false }));
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  return state;
+/**
+ * Public cafè menu. The menu has its own unauthenticated endpoint, so this is
+ * always fetched (no VITE_API_BASE_URL / fallback gate) and it exposes REAL
+ * loading / error / retry states — a failed or empty response is surfaced,
+ * never masked by invented menu content.
+ */
+export function useCafeMenu() {
+  const { data, loading, error, reload } = useAsync(getCafeMenu);
+  return { categories: data ?? [], loading, error, reload };
 }
 
 /** Live rooms: each room's facilities + images fetched alongside the list. */

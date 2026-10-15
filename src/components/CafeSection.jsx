@@ -14,14 +14,14 @@ export function CafeSection() {
     return (<section className="bg-mist/60 py-16 sm:py-24">
       <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <Reveal>
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-muted">
+          {/* <p className="text-xs font-bold uppercase tracking-[0.22em] text-muted">
             The CafÃ©
-          </p>
+          </p> */}
           <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-text sm:text-4xl">
             Good Coffee. Good Food. Mountain Views.
           </h2>
           <p className="mt-5 leading-relaxed text-muted sm:text-lg">
-            Our cafÃ© is the heart of Pahadi Rovers â€” a warm, relaxed space to
+            Our cafe is the heart of Pahadi Rovers as a warm, relaxed space to
             sip slow coffee, snack on simple food and let the mountain views do
             the talking.
           </p>
@@ -33,7 +33,7 @@ export function CafeSection() {
           </ul>
           <div className="mt-8">
             <Button href="/cafe">
-              Explore CafÃ©
+              Explore Cafe
               <ArrowRightIcon />
             </Button>
           </div>
