@@ -64,10 +64,10 @@ export function getTestimonialRating(item) {
  * the same key lets reviews the owner adds there show up on the public site
  * without a backend, which is the whole point of mock mode.
  *
- * Scope: this only crosses over in the panel's MOCK mode. In API mode the panel
- * writes to `VITE_CAFE_API_BASE_URL/testimonials`, so for those edits to appear
- * publicly, point the public site's `VITE_API_BASE_URL` at the same backend
- * (and route its `/testimonials` resource).
+ * Scope: the panel now runs on mock data only (its API mode is disabled — see
+ * src/cafeadmin/config/env.js), so this cross-over is the panel's only path.
+ * Testimonials managed through the real backend live in the `/admin` area and
+ * are served by GET /api/testimonials/.
  *
  * The stored array is authoritative once it exists (even when empty): an owner
  * who deletes every review should not silently fall back to the samples below.

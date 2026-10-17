@@ -7,6 +7,7 @@ import {
     Menu,
     MessageSquareQuote,
     Store,
+    TriangleAlert,
     UtensilsCrossed,
     X,
 } from "lucide-react";
@@ -215,6 +216,19 @@ export function CafeAdminLayout() {
                         </div>
                     </div>
                 </header>
+
+                <div className="border-b border-amber-200 bg-amber-50">
+                    <div className="flex items-start gap-2 px-5 py-2.5 text-xs text-amber-800 sm:px-8">
+                        <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                        <p>
+                            Demo panel running on sample data — it is not connected to the backend. The live
+                            admin area is at{" "}
+                            <Link to="/admin" className="font-semibold underline underline-offset-2">
+                                /admin
+                            </Link>.
+                        </p>
+                    </div>
+                </div>
 
                 <main id="cafe-admin-main" className="flex-1 px-5 py-8 sm:px-8 lg:py-10">
                     <div className="mx-auto w-full max-w-6xl">

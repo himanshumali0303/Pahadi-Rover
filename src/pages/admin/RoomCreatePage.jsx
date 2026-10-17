@@ -23,24 +23,28 @@ export default function RoomCreatePage() {
     event.preventDefault();
     const nextErrors = {};
     if (!name.trim()) nextErrors.name = "Please add a room name.";
+    if (price.trim() && !Number.isFinite(Number(price))) {
+      nextErrors.price = "Enter a number, e.g. 3500 or 3500.50.";
+    }
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
     const payload = { [ROOM_FIELDS.name]: name.trim() };
     if (shortDescription.trim()) payload[ROOM_FIELDS.shortDescription] = shortDescription.trim();
     if (longDescription.trim()) payload[ROOM_FIELDS.longDescription] = longDescription.trim();
-    if (price.trim()) payload[ROOM_FIELDS.price] = price.trim();
+    if (price.trim()) payload[ROOM_FIELDS.price] = String(Number(price));
     const guests = Number(maxGuests);
     if (maxGuests.trim() && Number.isFinite(guests) && guests > 0) {
-      payload[ROOM_FIELDS.maxGuests] = guests;
+      payload[ROOM_FIELDS.maxGuests] = String(guests);
     }
 
     setSubmitting(true);
     setFormError("");
     try {
       const response = await createRoom(payload);
-      const roomId = response.data?.id ?? response.data?.pk;
-      navigate(roomId ? `/admin/rooms/${roomId}` : "/admin/rooms", { replace: true });
+      const slug = response.data?.slug;
+      const newId = response.data?.id ?? response.data?.pk;
+      navigate(slug ? `/admin/rooms/${slug}` : newId ? `/admin/rooms/${newId}` : "/admin/rooms", { replace: true });
     } catch (submitError) {
       const serverErrors = fieldErrors(submitError);
       setFormError(serverErrors._ || errorMessage(submitError));
@@ -111,14 +115,16 @@ export default function RoomCreatePage() {
             </Field>
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field id="room-price" label="Price" error={errors.price} hint="Optional — shown as-is.">
+              <Field id="room-price" label="Price (₹)" error={errors.price} hint="Optional — a number in rupees, e.g. 3500.">
                 <input
                   id="room-price"
                   name="price"
-                  type="text"
+                  type="number"
+                  min="0"
+                  step="0.01"
                   value={price}
                   onChange={(event) => setPrice(event.target.value)}
-                  placeholder="e.g. ₹3,500 / night"
+                  placeholder="e.g. 3500"
                   className={inputClasses}
                 />
               </Field>

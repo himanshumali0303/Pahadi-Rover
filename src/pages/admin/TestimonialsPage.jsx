@@ -11,6 +11,7 @@ import { TESTIMONIAL_FIELDS } from "@/api/schema";
 import { Alert } from "@/components/admin/Alert";
 import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
 import { Field, inputClasses, inputErrorClasses } from "@/components/admin/fields";
+import { ToggleField } from "@/components/admin/ToggleField";
 import { Modal } from "@/components/admin/Modal";
 import { Pagination } from "@/components/admin/Pagination";
 import { PageHeader } from "@/components/admin/PageHeader";
@@ -21,19 +22,18 @@ import { useFlash } from "@/hooks/useFlash";
 const RATING_OPTIONS = [1, 2, 3, 4, 5];
 
 function TestimonialForm({ initial, onSubmit, onCancel, submitting }) {
-  const [name, setName] = useState(initial?.name ?? initial?.author ?? "");
-  const [location, setLocation] = useState(initial?.location ?? initial?.city ?? "");
-  const [quote, setQuote] = useState(initial?.quote ?? initial?.content ?? initial?.text ?? "");
+  const [message, setMessage] = useState(
+    initial?.message ?? initial?.quote ?? initial?.content ?? initial?.text ?? ""
+  );
   const [rating, setRating] = useState(
     initial?.rating != null ? Number(initial.rating) : 5
   );
-  const [context, setContext] = useState(initial?.context ?? initial?.stay_type ?? "");
+  const [isActive, setIsActive] = useState(initial ? initial.is_active !== false : true);
   const [errors, setErrors] = useState({});
 
   function validate() {
     const nextErrors = {};
-    if (!name.trim()) nextErrors.name = "Please add the guest's name.";
-    if (!quote.trim()) nextErrors.quote = "Please write the testimonial.";
+    if (!message.trim()) nextErrors.message = "Please write the testimonial.";
     return nextErrors;
   }
 
@@ -44,56 +44,31 @@ function TestimonialForm({ initial, onSubmit, onCancel, submitting }) {
     if (Object.keys(nextErrors).length > 0) return;
 
     const payload = {
-      [TESTIMONIAL_FIELDS.name]: name.trim(),
-      [TESTIMONIAL_FIELDS.quote]: quote.trim(),
+      [TESTIMONIAL_FIELDS.message]: message.trim(),
       [TESTIMONIAL_FIELDS.rating]: rating,
+      [TESTIMONIAL_FIELDS.isActive]: isActive,
     };
-    if (location.trim()) payload[TESTIMONIAL_FIELDS.location] = location.trim();
-    if (context.trim()) payload[TESTIMONIAL_FIELDS.context] = context.trim();
     onSubmit(payload);
   }
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-4">
-      <Field id="testimonial-name" label="Guest name" required error={errors.name}>
-        <input
-          id="testimonial-name"
-          name="name"
-          type="text"
-          required
-          value={name}
-          onChange={(event) => setName(event.target.value)}
-          placeholder="e.g. Ananya Sharma"
-          aria-invalid={Boolean(errors.name)}
-          aria-describedby={errors.name ? "testimonial-name-error" : undefined}
-          className={errors.name ? inputErrorClasses : inputClasses}
-        />
-      </Field>
+      <p className="rounded-2xl border border-line bg-mist px-4 py-3 text-xs text-muted">
+        The name on a testimonial is set automatically from your account — it isn't editable here.
+      </p>
 
-      <Field id="testimonial-location" label="Location" error={errors.location}>
-        <input
-          id="testimonial-location"
-          name="location"
-          type="text"
-          value={location}
-          onChange={(event) => setLocation(event.target.value)}
-          placeholder="e.g. New Delhi"
-          className={inputClasses}
-        />
-      </Field>
-
-      <Field id="testimonial-quote" label="Testimonial" required error={errors.quote}>
+      <Field id="testimonial-message" label="Testimonial" required error={errors.message}>
         <textarea
-          id="testimonial-quote"
-          name="quote"
+          id="testimonial-message"
+          name="message"
           rows={4}
           required
-          value={quote}
-          onChange={(event) => setQuote(event.target.value)}
+          value={message}
+          onChange={(event) => setMessage(event.target.value)}
           placeholder="What did the guest say?"
-          aria-invalid={Boolean(errors.quote)}
-          aria-describedby={errors.quote ? "testimonial-quote-error" : undefined}
-          className={`${errors.quote ? inputErrorClasses : inputClasses} resize-y`}
+          aria-invalid={Boolean(errors.message)}
+          aria-describedby={errors.message ? "testimonial-message-error" : undefined}
+          className={`${errors.message ? inputErrorClasses : inputClasses} resize-y`}
         />
       </Field>
 
@@ -118,17 +93,13 @@ function TestimonialForm({ initial, onSubmit, onCancel, submitting }) {
         </div>
       </Field>
 
-      <Field id="testimonial-context" label="Context" error={errors.context} hint="Optional — e.g. “Stayed with family” or “Visited the café”.">
-        <input
-          id="testimonial-context"
-          name="context"
-          type="text"
-          value={context}
-          onChange={(event) => setContext(event.target.value)}
-          placeholder="e.g. Stayed with family"
-          className={inputClasses}
-        />
-      </Field>
+      <ToggleField
+        id="testimonial-active"
+        label="Active"
+        checked={isActive}
+        onChange={setIsActive}
+        hint="Inactive testimonials are hidden from the homepage."
+      />
 
       <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end">
         <button
@@ -239,25 +210,26 @@ export default function TestimonialsAdminPage() {
               {items.map((record) => {
                 const name = record?.name ?? record?.author ?? "Guest";
                 const quoteText =
-                  record?.quote ?? record?.content ?? record?.text ?? record?.review ?? "";
+                  record?.message ?? record?.quote ?? record?.content ?? record?.text ?? record?.review ?? "";
                 const ratingValue = record?.rating != null ? Number(record.rating) : 5;
-                const location = record?.location ?? record?.city ?? null;
-                const context = record?.context ?? record?.stay_type ?? null;
+                const isActive = record?.is_active !== false;
                 return (
                   <li key={record.id} className="flex h-full flex-col rounded-3xl border border-line bg-snow p-5 shadow-sm">
-                    <div className="flex items-center gap-0.5 text-cafe" aria-label={`Rated ${ratingValue} out of 5`}>
-                      {RATING_OPTIONS.map((star) => (
-                        <Star key={star} aria-hidden="true" className={`h-4 w-4 ${star <= ratingValue ? "fill-current" : "opacity-30"}`} />
-                      ))}
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-0.5 text-cafe" aria-label={`Rated ${ratingValue} out of 5`}>
+                        {RATING_OPTIONS.map((star) => (
+                          <Star key={star} aria-hidden="true" className={`h-4 w-4 ${star <= ratingValue ? "fill-current" : "opacity-30"}`} />
+                        ))}
+                      </div>
+                      {!isActive ? (
+                        <span className="rounded-full border border-ink/15 bg-ink/5 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-muted">
+                          Hidden
+                        </span>
+                      ) : null}
                     </div>
                     <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">“{quoteText}”</p>
                     <div className="mt-4 border-t border-line pt-3">
                       <p className="font-semibold text-text">{name}</p>
-                      {[location, context].filter(Boolean).length ? (
-                        <p className="mt-0.5 text-xs uppercase tracking-wide text-muted">
-                          {[location, context].filter(Boolean).join(" · ")}
-                        </p>
-                      ) : null}
                     </div>
                     <div className="mt-4 flex gap-2">
                       <button

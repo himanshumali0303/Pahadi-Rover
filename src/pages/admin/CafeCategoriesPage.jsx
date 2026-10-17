@@ -12,6 +12,7 @@ import { CATEGORY_FIELDS } from "@/api/schema";
 import { Alert } from "@/components/admin/Alert";
 import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
 import { Field, inputClasses, inputErrorClasses } from "@/components/admin/fields";
+import { ToggleField } from "@/components/admin/ToggleField";
 import { Modal } from "@/components/admin/Modal";
 import { Pagination } from "@/components/admin/Pagination";
 import { PageHeader } from "@/components/admin/PageHeader";
@@ -22,6 +23,7 @@ import { useFlash } from "@/hooks/useFlash";
 function CategoryForm({ initial, onSubmit, onCancel, submitting }) {
   const [name, setName] = useState(initial?.name ?? initial?.title ?? "");
   const [blurb, setBlurb] = useState(initial?.blurb ?? initial?.description ?? "");
+  const [isActive, setIsActive] = useState(initial ? initial.is_active !== false : true);
   const [errors, setErrors] = useState({});
 
   function handleSubmit(event) {
@@ -31,7 +33,10 @@ function CategoryForm({ initial, onSubmit, onCancel, submitting }) {
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
-    const payload = { [CATEGORY_FIELDS.name]: name.trim() };
+    const payload = {
+      [CATEGORY_FIELDS.name]: name.trim(),
+      [CATEGORY_FIELDS.isActive]: isActive,
+    };
     if (blurb.trim()) payload[CATEGORY_FIELDS.blurb] = blurb.trim();
     onSubmit(payload);
   }
@@ -64,6 +69,14 @@ function CategoryForm({ initial, onSubmit, onCancel, submitting }) {
           className={`${inputClasses} resize-y`}
         />
       </Field>
+
+      <ToggleField
+        id="category-active"
+        label="Active"
+        checked={isActive}
+        onChange={setIsActive}
+        hint="Inactive categories (and their items) are hidden from the public menu."
+      />
 
       <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end">
         <button
@@ -174,6 +187,7 @@ export default function CafeCategoriesPage() {
               {items.map((record) => {
                 const name = record?.name ?? record?.title ?? "Untitled";
                 const blurb = record?.blurb ?? record?.description ?? "";
+                const isActive = record?.is_active !== false;
                 return (
                   <li key={record.id} className="flex flex-col rounded-3xl border border-line bg-snow p-5 shadow-sm">
                     <div className="flex items-start justify-between gap-3">
@@ -183,6 +197,11 @@ export default function CafeCategoriesPage() {
                         </span>
                         <p className="font-display text-lg font-semibold text-text">{name}</p>
                       </div>
+                      {!isActive ? (
+                        <span className="shrink-0 rounded-full border border-ink/15 bg-ink/5 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-muted">
+                          Hidden
+                        </span>
+                      ) : null}
                     </div>
                     {blurb ? <p className="mt-3 text-sm leading-relaxed text-muted">{blurb}</p> : null}
 

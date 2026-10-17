@@ -58,13 +58,17 @@ function asId(value) {
 /** Gallery record -> the shape the public gallery renders. */
 export function mapGalleryRecord(record) {
   const title = pick(record, ["title", "name", "caption"]) ?? "";
+  const description = pick(record, ["description"]) ?? "";
   const src = readImage(record);
   return {
     id: asId(record?.id),
     src,
     title,
-    alt: pick(record, ["alt", "image_alt"]) ?? title,
+    // The backend stores the accessible description in `description`.
+    alt: description || title,
+    description,
     category: pick(record, ["category", "tag"]) ?? "Gallery",
+    isActive: (record?.is_active ?? record?.isActive) === true,
     width: 1200,
     height: 800,
   };
@@ -75,10 +79,12 @@ export function mapTestimonialRecord(record) {
   const rating = Number(pick(record, ["rating", "stars"]));
   return {
     id: asId(record?.id),
+    // `name` is read-only on the backend (the authenticated owner's name).
     name: pick(record, ["name", "author", "author_name", "guest_name"]) ?? "",
-    location: pick(record, ["location", "city"]),
-    quote: pick(record, ["quote", "content", "text", "review"]) ?? "",
+    // The backend stores the review text in `message`.
+    quote: pick(record, ["message", "quote", "content", "text", "review"]) ?? "",
     rating: Number.isFinite(rating) && rating >= 1 ? Math.min(5, Math.round(rating)) : 5,
+    location: pick(record, ["location", "city"]),
     context: pick(record, ["context", "stay_type", "occasion"]),
   };
 }
@@ -152,7 +158,8 @@ export function mapRoomImageRecord(record) {
   return {
     id: asId(record?.id),
     src,
-    alt: pick(record, ["alt", "image_alt", "caption"]) ?? "Room photo",
+    // The backend stores the accessible description in `alt_text`.
+    alt: pick(record, ["alt_text", "alt", "image_alt", "caption"]) ?? "Room photo",
     isPrimary: Boolean(pick(record, ["is_primary", "isPrimary", "primary"])),
   };
 }

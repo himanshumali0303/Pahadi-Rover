@@ -1,50 +1,48 @@
-// Backend schema assumptions — the single place field names live.
+// Backend schema contract — the single place field names live.
 //
-// The backend was not available in the workspace, so every payload/response
-// field below is an ASSUMPTION chosen to match the site's own long-standing
-// data model (src/data/*) and conventional DRF practice. If the real backend
-// differs, adjust only this file and src/api/normalize.js — no page or
-// component changes should be needed.
+// These field names match the real Django REST backend (verified against the
+// API schema at a1325a7). Only this file and src/api/normalize.js should need
+// to change if the contract ever shifts — no page or component should.
 //
-// Assumed record shapes (read side, normalised in normalize.js):
-//   Gallery     { id, title, image, category?, alt? }
-//   Testimonial { id, name, location?, quote, rating?, context? }
-//   Category    { id, name, blurb?, description? }
-//   CafeItem    { id, name, description?, price?, tags? }
-//   Room        { id, name, short_description?, long_description?, price?,
-//                 price_unit?, max_guests?, bedrooms?, bathrooms?,
-//                 breakfast?, availability_text? }
-//   Facility    { id, name, description? }
-//   RoomImage   { id, image, alt?, is_primary? }
+// Record shapes (read side, normalised in normalize.js):
+//   Gallery     { id, title, description, image, category, is_active, created_at, updated_at }
+//   Testimonial { id, name (read-only = owner), message, rating (1-5), is_active, timestamps }
+//   Category    { id, name, blurb, is_active, items: [...] }
+//   CafeItem    { id, name, description, price (decimal rupees), tags (list), is_available }
+//   Room        { id, slug, name, short_description, long_description, price,
+//                 max_guests, bedrooms, bathrooms, bed_type, availability_text,
+//                 is_active, facilities: [...], images: [...] }
+//   Facility    { id, name }
+//   RoomImage   { id, image, alt_text, is_primary }
 //
-// Assumed auth contract (simplejwt / dj-rest-auth style):
-//   POST /api/auth/register/  { username, email, password, re_password }
-//     -> 201 { access, refresh } (auto sign-in) OR 200/201 without tokens
+// Image fields are DRF ImageFields: writes are multipart/form-data with the
+// file under the field name below; reads come back as an absolute URL.
+//
+// Auth contract (simplejwt):
 //   POST /api/auth/login/     { username, password } -> { access, refresh }
-//   POST /api/auth/refresh/   { refresh } -> { access } (refresh may rotate)
-//
-// Image fields are assumed to be plain URL strings in JSON. No multipart
-// upload is attempted: the real upload field name/method is unconfirmed and
-// inventing one would risk corrupting data.
+//   POST /api/auth/refresh/   { refresh } -> { access } (may rotate)
+//   GET  /api/auth/me/        -> { id, username, ..., is_staff, is_superuser }
+//   POST /api/auth/register/  -> always 403 "Public registration is disabled."
 
 export const GALLERY_FIELDS = {
   title: "title",
+  description: "description",
   image: "image",
   category: "category",
-  alt: "alt",
+  isActive: "is_active",
 };
 
+// `name` is read-only on the backend (it is the authenticated owner's name).
 export const TESTIMONIAL_FIELDS = {
-  name: "name",
-  location: "location",
-  quote: "quote",
+  message: "message",
   rating: "rating",
-  context: "context",
+  isActive: "is_active",
 };
 
 export const CATEGORY_FIELDS = {
   name: "name",
   blurb: "blurb",
+  isActive: "is_active",
 };
 
 export const ITEM_FIELDS = {
@@ -52,44 +50,32 @@ export const ITEM_FIELDS = {
   description: "description",
   price: "price",
   tags: "tags",
+  isAvailable: "is_available",
 };
 
 export const ROOM_FIELDS = {
   name: "name",
+  slug: "slug",
   shortDescription: "short_description",
   longDescription: "long_description",
   price: "price",
-  // PROPOSED backend field — not yet confirmed. `per_night` | `per_person`.
-  priceUnit: "price_unit",
   maxGuests: "max_guests",
   bedrooms: "bedrooms",
   bathrooms: "bathrooms",
-  // OPTIONAL free-text breakfast note (e.g. "Breakfast included"). Only shown
-  // when the backend actually provides it — never inferred.
-  breakfast: "breakfast",
+  bedType: "bed_type",
+  availabilityText: "availability_text",
+  isActive: "is_active",
 };
 
 export const FACILITY_FIELDS = {
   name: "name",
-  description: "description",
 };
 
 export const ROOM_IMAGE_FIELDS = {
   image: "image",
-  alt: "alt",
-  // PROPOSED backend field marking the card/gallery primary photo.
+  alt: "alt_text",
   isPrimary: "is_primary",
 };
-
-/** Builds the register payload from the form's { username, email, password, confirm }. */
-export function buildRegisterPayload({ username, email, password, confirm }) {
-  return {
-    username: username.trim(),
-    email: email.trim(),
-    password,
-    re_password: confirm,
-  };
-}
 
 export function buildLoginPayload({ username, password }) {
   return { username: username.trim(), password };
