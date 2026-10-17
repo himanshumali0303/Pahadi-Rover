@@ -13,6 +13,7 @@ import { ITEM_FIELDS } from "@/api/schema";
 import { Alert } from "@/components/admin/Alert";
 import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
 import { Field, inputClasses, inputErrorClasses } from "@/components/admin/fields";
+import { ToggleField } from "@/components/admin/ToggleField";
 import { Modal } from "@/components/admin/Modal";
 import { Pagination } from "@/components/admin/Pagination";
 import { PageHeader } from "@/components/admin/PageHeader";
@@ -23,9 +24,14 @@ import { useFlash } from "@/hooks/useFlash";
 function ItemForm({ initial, onSubmit, onCancel, submitting }) {
   const [name, setName] = useState(initial?.name ?? initial?.title ?? "");
   const [description, setDescription] = useState(initial?.description ?? initial?.details ?? "");
-  const [price, setPrice] = useState(initial?.price ?? "");
+  const [price, setPrice] = useState(
+    initial?.price != null && initial.price !== "" ? String(initial.price) : ""
+  );
   const [tags, setTags] = useState(
     Array.isArray(initial?.tags) ? initial.tags.join(", ") : initial?.tags ?? ""
+  );
+  const [isAvailable, setIsAvailable] = useState(
+    initial ? initial.is_available !== false : true
   );
   const [errors, setErrors] = useState({});
 
@@ -33,12 +39,18 @@ function ItemForm({ initial, onSubmit, onCancel, submitting }) {
     event.preventDefault();
     const nextErrors = {};
     if (!name.trim()) nextErrors.name = "Please add an item name.";
+    if (price.trim() && !Number.isFinite(Number(price))) {
+      nextErrors.price = "Enter a number, e.g. 220 or 220.50.";
+    }
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
-    const payload = { [ITEM_FIELDS.name]: name.trim() };
+    const payload = {
+      [ITEM_FIELDS.name]: name.trim(),
+      [ITEM_FIELDS.isAvailable]: isAvailable,
+    };
     if (description.trim()) payload[ITEM_FIELDS.description] = description.trim();
-    if (price.trim()) payload[ITEM_FIELDS.price] = price.trim();
+    if (price.trim()) payload[ITEM_FIELDS.price] = String(Number(price));
     const tagList = tags
       .split(",")
       .map((tag) => tag.trim().toLowerCase())
@@ -77,14 +89,16 @@ function ItemForm({ initial, onSubmit, onCancel, submitting }) {
       </Field>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field id="item-price" label="Price" error={errors.price} hint="As it should appear, e.g. ₹220.">
+        <Field id="item-price" label="Price (₹)" error={errors.price} hint="A number in rupees, e.g. 220 or 220.50.">
           <input
             id="item-price"
             name="price"
-            type="text"
+            type="number"
+            min="0"
+            step="0.01"
             value={price}
             onChange={(event) => setPrice(event.target.value)}
-            placeholder="e.g. ₹220"
+            placeholder="e.g. 220"
             className={inputClasses}
           />
         </Field>
@@ -101,6 +115,14 @@ function ItemForm({ initial, onSubmit, onCancel, submitting }) {
           />
         </Field>
       </div>
+
+      <ToggleField
+        id="item-available"
+        label="Available"
+        checked={isAvailable}
+        onChange={setIsAvailable}
+        hint="Unavailable items are hidden from the public menu."
+      />
 
       <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end">
         <button
@@ -234,6 +256,7 @@ export default function CafeItemsPage() {
                 const description = record?.description ?? record?.details ?? "";
                 const price = record?.price ?? null;
                 const tags = Array.isArray(record?.tags) ? record.tags : [];
+                const isAvailable = record?.is_available !== false;
                 return (
                   <li key={record.id} className="flex flex-col rounded-3xl border border-line bg-snow p-5 shadow-sm">
                     <div className="flex items-start justify-between gap-3">
@@ -243,7 +266,14 @@ export default function CafeItemsPage() {
                         </span>
                         <p className="font-display text-lg font-semibold text-text">{name}</p>
                       </div>
-                      {price ? <span className="shrink-0 text-sm tabular-nums font-semibold text-pahadi">{price}</span> : null}
+                      <div className="flex shrink-0 flex-col items-end gap-1">
+                        {price ? <span className="text-sm tabular-nums font-semibold text-pahadi">₹{price}</span> : null}
+                        {!isAvailable ? (
+                          <span className="rounded-full border border-ink/15 bg-ink/5 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-muted">
+                            Unavailable
+                          </span>
+                        ) : null}
+                      </div>
                     </div>
                     {description ? <p className="mt-3 text-sm leading-relaxed text-muted">{description}</p> : null}
                     {tags.length ? (

@@ -8,7 +8,6 @@ import { PATHS } from "../../routes.js";
 import { useCafes } from "../../contexts/cafe-context.js";
 import { useAsyncData } from "../../hooks/useAsyncData.js";
 import { errorMessage } from "../../data/errors.js";
-import { isApiMode } from "../../config/env.js";
 
 export default function DashboardPage() {
     const { repositories, selectedCafe, setSelectedCafeId } = useCafes();
@@ -35,11 +34,7 @@ export default function DashboardPage() {
             <PageHeader
                 eyebrow="Overview"
                 title="Cafe management"
-                subtitle={
-                    isApiMode()
-                        ? "Live data from the configured backend."
-                        : "Working with sample data — switch VITE_CAFE_DATA_PROVIDER to 'api' to connect a backend."
-                }
+                subtitle="Demo panel running on sample data — the live admin area is at /admin."
             />
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

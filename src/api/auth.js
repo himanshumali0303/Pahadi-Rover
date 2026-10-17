@@ -1,6 +1,8 @@
-// Authentication service — register / login / refresh plus local session
-// storage. There is no logout ENDPOINT in the supplied contract, so signing
-// out only clears the locally stored tokens (documented, intentional).
+// Authentication service — login / refresh plus local session storage. Public
+// registration is disabled on the backend (POST /api/auth/register/ always
+// returns 403), so there is no register() here. There is also no logout
+// ENDPOINT in the contract, so signing out only clears the locally stored
+// tokens (documented, intentional).
 //
 // Token storage uses localStorage so a refresh survives reloads. The access
 // token is kept in the client's memory provider as well; the refresh token is
@@ -11,11 +13,7 @@ import client, {
   setRefreshHandler,
   setTokenProvider,
 } from "./client";
-import {
-  buildLoginPayload,
-  buildRegisterPayload,
-  extractTokens,
-} from "./schema";
+import { buildLoginPayload, extractTokens } from "./schema";
 
 const ACCESS_KEY = "pahadi_rover.access_token";
 const REFRESH_KEY = "pahadi_rover.refresh_token";
@@ -65,23 +63,6 @@ export function clearSession() {
 
 /** Local-only sign out — the supplied API contract has no logout endpoint. */
 export const logout = clearSession;
-
-/**
- * Registers a new account. If the backend response includes tokens the user
- * is signed in immediately (`autoSignedIn: true`); otherwise the caller should
- * send them to the login page. A registration response is NOT assumed to
- * authenticate.
- */
-export const register = async (payload) => {
-  const response = await client.post(
-    "/api/auth/register/",
-    buildRegisterPayload(payload),
-    { auth: false }
-  );
-  const tokens = extractTokens(response.data);
-  if (tokens.access) setSession(tokens);
-  return { data: response.data, autoSignedIn: Boolean(tokens.access) };
-};
 
 export const login = async (payload) => {
   const response = await client.post(

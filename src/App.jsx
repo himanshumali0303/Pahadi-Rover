@@ -98,7 +98,7 @@ function AdminShell() {
             <Route path="cafe/:categoryId" element={<CafeItemsPage />} />
             <Route path="rooms" element={<RoomsAdminPage />} />
             <Route path="rooms/new" element={<RoomCreatePage />} />
-            <Route path="rooms/:roomId" element={<RoomDetailsPage />} />
+            <Route path="rooms/:roomSlug" element={<RoomDetailsPage />} />
           </Route>
         </Route>
       </Routes>
@@ -110,10 +110,16 @@ function AppShell() {
   const { pathname } = useLocation();
   // The public marketing site owns the root route (with "/" redirecting to
   // /home). The Cafe Management panel is reachable only at its own paths
-  // (/dashboard, /cafes, /categories, /menu-items); it renders its own
-  // providers, layout and data layer, independent of the public site and the
-  // authenticated /admin area.
-  if (isCafeAdminPath(pathname)) return <CafeAdminApp />;
+  // (/dashboard, /cafes, /categories, /menu-items) and is gated behind a
+  // sign-in, but does not require owner permissions (it is a mock-only demo —
+  // see src/cafeadmin/config/env.js).
+  if (isCafeAdminPath(pathname)) {
+    return (
+      <RequireAuth requireOwner={false}>
+        <CafeAdminApp />
+      </RequireAuth>
+    );
+  }
   const isAdmin = pathname.startsWith("/admin");
   return isAdmin ? <AdminShell /> : <PublicShell />;
 }

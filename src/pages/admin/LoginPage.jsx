@@ -115,13 +115,6 @@ export default function LoginPage() {
 
           <p className="mt-6 text-center text-sm text-muted">
             <Link
-              to="/admin/register"
-              className="font-semibold text-pahadi hover:text-pahadi-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pahadi"
-            >
-              Create an account
-            </Link>
-            {" · "}
-            <Link
               to="/"
               className="font-semibold text-pahadi hover:text-pahadi-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pahadi"
             >

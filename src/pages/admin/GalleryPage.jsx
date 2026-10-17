@@ -9,10 +9,12 @@ import {
 import { errorMessage, fieldErrors } from "@/api/client";
 import { readImage } from "@/api/normalize";
 import { GALLERY_FIELDS } from "@/api/schema";
+import { buildFormData } from "@/api/uploads";
 import { Alert } from "@/components/admin/Alert";
 import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
 import { Field, inputClasses, inputErrorClasses } from "@/components/admin/fields";
-import { ImageField } from "@/components/admin/ImageField";
+import { FileImageField } from "@/components/admin/FileImageField";
+import { ToggleField } from "@/components/admin/ToggleField";
 import { Modal } from "@/components/admin/Modal";
 import { Pagination } from "@/components/admin/Pagination";
 import { PageHeader } from "@/components/admin/PageHeader";
@@ -23,15 +25,18 @@ import { useFlash } from "@/hooks/useFlash";
 
 function GalleryForm({ initial, onSubmit, onCancel, submitting }) {
   const [title, setTitle] = useState(initial?.title ?? initial?.name ?? "");
-  const [image, setImage] = useState(initial ? readImage(initial) : "");
+  const [file, setFile] = useState(null);
   const [category, setCategory] = useState(initial?.category ?? initial?.tag ?? "");
-  const [alt, setAlt] = useState(initial?.alt ?? initial?.image_alt ?? "");
+  const [description, setDescription] = useState(initial?.description ?? "");
+  const [isActive, setIsActive] = useState(initial ? initial.is_active !== false : true);
   const [errors, setErrors] = useState({});
+
+  const existingImage = initial ? readImage(initial) : "";
 
   function validate() {
     const nextErrors = {};
     if (!title.trim()) nextErrors.title = "Please add a title.";
-    if (!image.trim()) nextErrors.image = "Please paste an image URL.";
+    if (!initial && !file) nextErrors.image = "Please choose an image to upload.";
     return nextErrors;
   }
 
@@ -40,10 +45,13 @@ function GalleryForm({ initial, onSubmit, onCancel, submitting }) {
     const nextErrors = validate();
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
-    const payload = { [GALLERY_FIELDS.title]: title.trim(), [GALLERY_FIELDS.image]: image.trim() };
-    if (category.trim()) payload[GALLERY_FIELDS.category] = category.trim();
-    if (alt.trim()) payload[GALLERY_FIELDS.alt] = alt.trim();
-    onSubmit(payload);
+    const record = {
+      [GALLERY_FIELDS.title]: title.trim(),
+      [GALLERY_FIELDS.category]: category.trim(),
+      [GALLERY_FIELDS.description]: description.trim(),
+      [GALLERY_FIELDS.isActive]: isActive,
+    };
+    onSubmit(buildFormData(record, file, GALLERY_FIELDS.image));
   }
 
   return (
@@ -63,14 +71,19 @@ function GalleryForm({ initial, onSubmit, onCancel, submitting }) {
         />
       </Field>
 
-      <ImageField
+      <FileImageField
         id="gallery-image"
-        label="Image URL"
-        value={image}
-        onChange={setImage}
+        label="Image"
+        existingUrl={existingImage}
+        file={file}
+        onFileChange={setFile}
         error={errors.image}
-        required
-        hint="Absolute URL or a path the backend serves directly."
+        required={!initial}
+        hint={
+          initial
+            ? "Leave empty to keep the current image. PNG, JPEG or WebP."
+            : "PNG, JPEG or WebP. Uploaded to the backend."
+        }
       />
 
       <Field id="gallery-category" label="Category" error={errors.category} hint="Optional — e.g. Café, Rooms, Views, Property.">
@@ -85,17 +98,25 @@ function GalleryForm({ initial, onSubmit, onCancel, submitting }) {
         />
       </Field>
 
-      <Field id="gallery-alt" label="Alt text" error={errors.alt} hint="Accessible description — used as the image's alt attribute.">
+      <Field id="gallery-description" label="Description" error={errors.description} hint="Optional — used as the image's alt text.">
         <input
-          id="gallery-alt"
-          name="alt"
+          id="gallery-description"
+          name="description"
           type="text"
-          value={alt}
-          onChange={(event) => setAlt(event.target.value)}
+          value={description}
+          onChange={(event) => setDescription(event.target.value)}
           placeholder="Describe the photo"
           className={inputClasses}
         />
       </Field>
+
+      <ToggleField
+        id="gallery-active"
+        label="Active"
+        checked={isActive}
+        onChange={setIsActive}
+        hint="Inactive items are hidden from the public gallery."
+      />
 
       <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end">
         <button
@@ -208,17 +229,25 @@ export default function GalleryAdminPage() {
                 const image = readImage(record);
                 const title = record?.title ?? record?.name ?? "Untitled";
                 const category = record?.category ?? record?.tag ?? null;
+                const isActive = record?.is_active !== false;
                 return (
                   <li key={record.id} className="flex flex-col overflow-hidden rounded-3xl border border-line bg-snow shadow-sm">
-                    <SafeImage src={image} alt={title} className="aspect-[4/3] w-full object-cover" />
+                    <SafeImage src={image} alt={record?.description ?? title} className="aspect-[4/3] w-full object-cover" />
                     <div className="flex flex-1 flex-col p-4">
                       <div className="flex items-start justify-between gap-3">
                         <p className="font-semibold text-text">{title}</p>
-                        {category ? (
-                          <span className="shrink-0 rounded-full border border-pahadi/25 bg-pahadi/5 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-pahadi">
-                            {category}
-                          </span>
-                        ) : null}
+                        <div className="flex shrink-0 flex-col items-end gap-1">
+                          {category ? (
+                            <span className="rounded-full border border-pahadi/25 bg-pahadi/5 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-pahadi">
+                              {category}
+                            </span>
+                          ) : null}
+                          {!isActive ? (
+                            <span className="rounded-full border border-ink/15 bg-ink/5 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-muted">
+                              Hidden
+                            </span>
+                          ) : null}
+                        </div>
                       </div>
                       <div className="mt-4 flex gap-2">
                         <button

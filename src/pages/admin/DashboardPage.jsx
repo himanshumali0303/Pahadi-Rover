@@ -93,15 +93,6 @@ export default function DashboardPage() {
             })}
           </ul>
         )}
-
-        <div className="rounded-3xl border border-line bg-snow p-6 shadow-sm sm:p-8">
-          <h2 className="font-display text-xl font-semibold text-text">Rooms have no edit or delete</h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-            The supplied API contract has create/retrieve/list endpoints for rooms but no update
-            or delete, so the rooms area intentionally only supports adding rooms and managing
-            each room's facilities and images.
-          </p>
-        </div>
       </div>
     </>
   );
