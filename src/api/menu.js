@@ -1,8 +1,5 @@
 // Public, read-only cafe menu.
-//
-// The customer menu is served by a dedicated, unauthenticated endpoint that
-// already returns every category with its items nested inside, so a single
-// request yields the whole menu.
+
 //
 // IMPORTANT — CORS: the endpoint is served WITHOUT an `Access-Control-Allow-
 // Origin` header (verified against https://api.saharantechverse.com with and
@@ -19,27 +16,20 @@
 import { ApiError } from "./client.js";
 import { mapCafeMenu, selectVisibleMenu } from "./normalize.js";
 
-// Same-origin path — proxied by Vite to the API host below in dev/preview.
+
 const MENU_PATH = "/api/cafe/categories/?format=json";
-// The absolute endpoint, used when an override is set explicitly.
+
 const MENU_HOST = "https://api.saharantechverse.com";
 
 export const CAFE_MENU_URL =
   String(import.meta.env?.VITE_CAFEMENU_API_BASE_URL ?? "").trim() || MENU_PATH;
 
-/** True for the shapes we know how to read: a bare array or a paged { results }. */
+
 function isMenuList(payload) {
   if (Array.isArray(payload)) return true;
   return Boolean(payload) && typeof payload === "object" && Array.isArray(payload.results);
 }
 
-/**
- * GET the public menu -> the active categories/items a customer should see.
- * Rejects with an `ApiError` (message suitable for display) on a network
- * failure, a non-2xx response, an unreadable body or an unexpected shape.
- * Diagnostics go to the console for developers; customers only ever see the
- * friendly message.
- */
 export async function getCafeMenu() {
   let response;
   try {

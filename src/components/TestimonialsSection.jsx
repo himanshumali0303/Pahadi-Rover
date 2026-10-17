@@ -9,7 +9,7 @@ import { mapTestimonialRecord } from "@/api/normalize";
 import { useLiveList } from "@/hooks/useApi";
 const MAX_RATING = 5;
 export function TestimonialsSection({ showHeading = true, }) {
-    const { items: published, fromAdmin } = useMemo(() => getPublishedTestimonials(), []);
+    const { items: published } = useMemo(() => getPublishedTestimonials(), []);
     const live = useLiveList(getTestimonials, mapTestimonialRecord, published);
     const items = live.live ? live.items : published;
     return (<section id="testimonials" className="scroll-mt-24 py-16 sm:py-24">
@@ -48,12 +48,6 @@ export function TestimonialsSection({ showHeading = true, }) {
               </li>);
         })}
         </ul>
-
-        {!live.live && !fromAdmin ? (
-        <p className="mt-10 text-center text-xs text-muted">
-          Sample reviews for layout preview — the owner&apos;s real guest feedback
-          will be published here.
-        </p>) : null}
       </Container>
     </section>);
 }

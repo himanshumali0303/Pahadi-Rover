@@ -121,3 +121,44 @@ body {
 @utility ring-hairline {
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
 }
+
+/* ==========================================================================
+   Skeleton / shimmer loader
+
+   One reusable primitive for every loading placeholder (room-card skeletons
+   and per-image placeholders). Callers supply the shape + positioning — this
+   class only paints a neutral light-grey surface and sweeps a soft sheen
+   across it. Because it deliberately does NOT set `position`, a caller can
+   layer it with `relative` (blocks) or `absolute inset-0` (image overlays)
+   without a cascade clash.
+
+   The base is a touch darker than the surrounding Mist so an image placeholder
+   always reads as "loading" rather than as blank white space. The global
+   `prefers-reduced-motion` rule above collapses the animation to a single
+   near-instant pass, so the sheen is simply absent for those users and the
+   placeholder stays a calm, static grey block.
+   ========================================================================== */
+@keyframes skeleton-sheen {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton {
+  overflow: hidden;
+  background-color: var(--color-line);
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(255 255 255 / 0.7) 50%,
+    transparent 100%
+  );
+  animation: skeleton-sheen 1.5s ease-in-out infinite;
+}

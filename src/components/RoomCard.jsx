@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/Button";
 import { FacilityChips } from "@/components/FacilityChips";
 import { RoomPrice } from "@/components/RoomPrice";
 import { CheckAvailabilityModal } from "@/components/CheckAvailabilityModal";
 import { SafeImage } from "@/components/admin/SafeImage";
 import { galleryImagesOf, roomSummary } from "@/lib/roomDisplay";
+import { preloadImage } from "@/lib/imageCache";
 import { ChevronLeftIcon, ChevronRightIcon } from "@/components/Icons";
 
 /**
@@ -17,14 +18,24 @@ export function RoomCard({ room }) {
   const [showAvailability, setShowAvailability] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  const gallery = galleryImagesOf(room);
-  const images = gallery.filter((image) => image && image.src);
+  const images = useMemo(
+    () => galleryImagesOf(room).filter((image) => image && image.src),
+    [room],
+  );
   const total = images.length;
   const safeIndex = total === 0 ? 0 : currentIndex % total;
   const currentImage = total > 0 ? images[safeIndex] : null;
 
   const summary = roomSummary(room);
   const detailsHref = `/rooms/${room.slug || room.apiId || room.id}`;
+
+  // Warm the neighbouring slides so an arrow tap is instant. Only ±1 is
+  // preloaded — never the whole gallery — and this never refetches room data.
+  useEffect(() => {
+    if (total <= 1) return;
+    preloadImage(images[(safeIndex + 1) % total]?.src);
+    preloadImage(images[(safeIndex - 1 + total) % total]?.src);
+  }, [images, safeIndex, total]);
 
   const handlePrev = (e) => {
     e.stopPropagation();

@@ -32,11 +32,6 @@ export function FaqSection({ showHeading = true, }) {
               </div>
             </Reveal>))}
         </div>
-
-        <p className="mt-10 text-center text-xs text-muted">
-          Sample content for layout preview — update these answers with the
-          details guests actually need.
-        </p>
       </Container>
     </section>);
 }
