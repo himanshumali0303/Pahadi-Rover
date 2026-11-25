@@ -1,0 +1,2446 @@
+openapi: 3.0.3
+info:
+  title: Pahadi Rover API
+  version: 1.0.0
+  description: 'REST API for Pahadi Rover: rooms, café menu, gallery, testimonials
+    and room enquiries. Public read access for published content; management writes
+    require an owner (superuser) JWT.'
+paths:
+  /api/rooms/:
+    get:
+      operationId: rooms_list
+      description: Publicly lists active rooms. Owners also see inactive rooms.
+      summary: List rooms
+      tags:
+      - rooms
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Room'
+          description: ''
+    post:
+      operationId: rooms_create
+      description: Owner-only. Creates a room; slug is generated from name when omitted.
+      summary: Create a room
+      tags:
+      - rooms
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RoomRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RoomRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RoomRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Room'
+          description: ''
+  /api/rooms/{slug}/:
+    get:
+      operationId: rooms_retrieve
+      description: Publicly retrieves an active room by slug.
+      summary: Retrieve a room
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - rooms
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Room'
+          description: ''
+    patch:
+      operationId: rooms_partial_update
+      description: Owner-only partial update.
+      summary: Partially update a room
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - rooms
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedRoomRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedRoomRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedRoomRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Room'
+          description: ''
+    delete:
+      operationId: rooms_destroy
+      description: Owner-only. Deletes the room and cascades to facilities/images.
+      summary: Delete a room
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - rooms
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: Deleted
+  /api/rooms/{room_id}/facilities/:
+    get:
+      operationId: rooms_facilities_list
+      summary: List room facilities
+      parameters:
+      - in: path
+        name: room_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - rooms
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RoomFacility'
+          description: ''
+    post:
+      operationId: rooms_facilities_create
+      description: Owner-only.
+      summary: Create a room facility
+      parameters:
+      - in: path
+        name: room_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - rooms
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RoomFacilityRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RoomFacilityRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RoomFacilityRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomFacility'
+          description: ''
+    patch:
+      operationId: rooms_facilities_partial_update
+      description: Owner-only.
+      summary: Partially update a room facility
+      parameters:
+      - in: path
+        name: room_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - rooms
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedRoomFacilityRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedRoomFacilityRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedRoomFacilityRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomFacility'
+          description: ''
+    delete:
+      operationId: rooms_facilities_destroy
+      description: Owner-only.
+      summary: Delete a room facility
+      parameters:
+      - in: path
+        name: room_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - rooms
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: Deleted
+  /api/rooms/{room_id}/facilities/{facility_id}/:
+    get:
+      operationId: rooms_facilities_list_2
+      summary: List room facilities
+      parameters:
+      - in: path
+        name: facility_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: room_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - rooms
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RoomFacility'
+          description: ''
+    post:
+      operationId: rooms_facilities_create_2
+      description: Owner-only.
+      summary: Create a room facility
+      parameters:
+      - in: path
+        name: facility_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: room_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - rooms
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RoomFacilityRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RoomFacilityRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RoomFacilityRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomFacility'
+          description: ''
+    patch:
+      operationId: rooms_facilities_partial_update_2
+      description: Owner-only.
+      summary: Partially update a room facility
+      parameters:
+      - in: path
+        name: facility_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: room_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - rooms
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedRoomFacilityRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedRoomFacilityRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedRoomFacilityRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomFacility'
+          description: ''
+    delete:
+      operationId: rooms_facilities_destroy_2
+      description: Owner-only.
+      summary: Delete a room facility
+      parameters:
+      - in: path
+        name: facility_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: room_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - rooms
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: Deleted
+  /api/rooms/{room_id}/images/:
+    get:
+      operationId: rooms_images_list
+      summary: List room images
+      parameters:
+      - in: path
+        name: room_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - rooms
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RoomImage'
+          description: ''
+    post:
+      operationId: rooms_images_create
+      description: Owner-only.
+      summary: Upload a room image
+      parameters:
+      - in: path
+        name: room_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - rooms
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RoomImageRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RoomImageRequest'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RoomImageRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomImage'
+          description: ''
+    patch:
+      operationId: rooms_images_partial_update
+      description: Owner-only.
+      summary: Partially update a room image
+      parameters:
+      - in: path
+        name: room_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - rooms
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedRoomImageRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedRoomImageRequest'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedRoomImageRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomImage'
+          description: ''
+    delete:
+      operationId: rooms_images_destroy
+      description: Owner-only.
+      summary: Delete a room image
+      parameters:
+      - in: path
+        name: room_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - rooms
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: Deleted
+  /api/rooms/{room_id}/images/{image_id}/:
+    get:
+      operationId: rooms_images_list_2
+      summary: List room images
+      parameters:
+      - in: path
+        name: image_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: room_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - rooms
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RoomImage'
+          description: ''
+    post:
+      operationId: rooms_images_create_2
+      description: Owner-only.
+      summary: Upload a room image
+      parameters:
+      - in: path
+        name: image_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: room_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - rooms
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RoomImageRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RoomImageRequest'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RoomImageRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomImage'
+          description: ''
+    patch:
+      operationId: rooms_images_partial_update_2
+      description: Owner-only.
+      summary: Partially update a room image
+      parameters:
+      - in: path
+        name: image_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: room_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - rooms
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedRoomImageRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedRoomImageRequest'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedRoomImageRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomImage'
+          description: ''
+    delete:
+      operationId: rooms_images_destroy_2
+      description: Owner-only.
+      summary: Delete a room image
+      parameters:
+      - in: path
+        name: image_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: room_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - rooms
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: Deleted
+  /api/auth/register/:
+    post:
+      operationId: auth_register_create
+      description: Public self-registration is disabled; always returns HTTP 403.
+      summary: Public registration (disabled)
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '403':
+          description: Public registration is disabled.
+  /api/auth/login/:
+    post:
+      operationId: auth_login_create
+      description: Exchange an existing username and password for a JWT pair.
+      summary: Obtain a JWT access/refresh token pair
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenPair'
+          description: ''
+        '401':
+          description: Invalid credentials.
+  /api/auth/refresh/:
+    post:
+      operationId: auth_refresh_create
+      description: |-
+        Takes a refresh type JSON web token and returns an access type JSON web
+        token if the refresh token is valid.
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequest'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenRefresh'
+          description: ''
+  /api/auth/me/:
+    get:
+      operationId: auth_me_retrieve
+      description: Returns the signed-in user's identity and whether the account is
+        the owner (superuser). Lets the admin UI show a clear 'not authorised' state
+        without probing protected endpoints.
+      summary: Get the authenticated account
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Me'
+          description: ''
+        '401':
+          description: Authentication required.
+  /api/cafe/categories/:
+    get:
+      operationId: cafe_categories_list
+      description: Publicly lists active categories (available items only). Owners
+        see everything.
+      summary: List café categories with nested menu items
+      tags:
+      - cafe
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CafeCategory'
+          description: ''
+    post:
+      operationId: cafe_categories_create
+      description: Owner-only.
+      summary: Create a café category
+      tags:
+      - cafe
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CafeCategoryRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CafeCategoryRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CafeCategoryRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CafeCategory'
+          description: ''
+  /api/cafe/categories/{id}/:
+    get:
+      operationId: cafe_categories_retrieve
+      summary: Retrieve a café category
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - cafe
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CafeCategory'
+          description: ''
+    patch:
+      operationId: cafe_categories_partial_update
+      description: Owner-only.
+      summary: Partially update a café category
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - cafe
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCafeCategoryRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCafeCategoryRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCafeCategoryRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CafeCategory'
+          description: ''
+    delete:
+      operationId: cafe_categories_destroy
+      description: Owner-only. Cascades to menu items.
+      summary: Delete a café category
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - cafe
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: Deleted
+  /api/cafe/categories/{category_id}/items/:
+    get:
+      operationId: cafe_categories_items_list
+      summary: List menu items in a category
+      parameters:
+      - in: path
+        name: category_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - cafe
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CafeMenuItem'
+          description: ''
+    post:
+      operationId: cafe_categories_items_create
+      description: Owner-only.
+      summary: Create a menu item
+      parameters:
+      - in: path
+        name: category_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - cafe
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CafeMenuItemRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CafeMenuItemRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CafeMenuItemRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CafeMenuItem'
+          description: ''
+  /api/cafe/categories/{category_id}/items/{item_id}/:
+    get:
+      operationId: cafe_categories_items_retrieve
+      summary: Retrieve a menu item
+      parameters:
+      - in: path
+        name: category_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: item_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - cafe
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CafeMenuItem'
+          description: ''
+    patch:
+      operationId: cafe_categories_items_partial_update
+      description: Owner-only.
+      summary: Partially update a menu item
+      parameters:
+      - in: path
+        name: category_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: item_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - cafe
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCafeMenuItemRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCafeMenuItemRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCafeMenuItemRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CafeMenuItem'
+          description: ''
+    delete:
+      operationId: cafe_categories_items_destroy
+      description: Owner-only.
+      summary: Delete a menu item
+      parameters:
+      - in: path
+        name: category_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: item_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - cafe
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: Deleted
+  /api/cafe/categories/{category_id}/items/{item_id}/images/:
+    get:
+      operationId: cafe_categories_items_images_list
+      summary: List images for a menu item
+      parameters:
+      - in: path
+        name: category_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: item_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - cafe
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CafeImage'
+          description: ''
+    post:
+      operationId: cafe_categories_items_images_create
+      description: Owner-only.
+      summary: Upload an image for a menu item
+      parameters:
+      - in: path
+        name: category_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: item_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - cafe
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CafeImageRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CafeImageRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CafeImageRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CafeImage'
+          description: ''
+    patch:
+      operationId: cafe_categories_items_images_partial_update
+      description: Owner-only.
+      summary: Partially update a menu item image
+      parameters:
+      - in: path
+        name: category_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: item_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - cafe
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCafeImageRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCafeImageRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCafeImageRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CafeImage'
+          description: ''
+    delete:
+      operationId: cafe_categories_items_images_destroy
+      description: Owner-only.
+      summary: Delete a menu item image
+      parameters:
+      - in: path
+        name: category_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: item_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - cafe
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: Deleted
+  /api/cafe/categories/{category_id}/items/{item_id}/images/{image_id}/:
+    get:
+      operationId: cafe_categories_items_images_list_2
+      summary: List images for a menu item
+      parameters:
+      - in: path
+        name: category_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: image_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: item_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - cafe
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CafeImage'
+          description: ''
+    post:
+      operationId: cafe_categories_items_images_create_2
+      description: Owner-only.
+      summary: Upload an image for a menu item
+      parameters:
+      - in: path
+        name: category_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: image_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: item_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - cafe
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CafeImageRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CafeImageRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CafeImageRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CafeImage'
+          description: ''
+    patch:
+      operationId: cafe_categories_items_images_partial_update_2
+      description: Owner-only.
+      summary: Partially update a menu item image
+      parameters:
+      - in: path
+        name: category_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: image_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: item_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - cafe
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCafeImageRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCafeImageRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCafeImageRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CafeImage'
+          description: ''
+    delete:
+      operationId: cafe_categories_items_images_destroy_2
+      description: Owner-only.
+      summary: Delete a menu item image
+      parameters:
+      - in: path
+        name: category_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: image_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: item_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - cafe
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: Deleted
+  /api/cafe/items/{item_id}/images/:
+    get:
+      operationId: cafe_items_images_list
+      summary: List images for a menu item
+      parameters:
+      - in: path
+        name: item_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - cafe
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CafeImage'
+          description: ''
+    post:
+      operationId: cafe_items_images_create
+      description: Owner-only.
+      summary: Upload an image for a menu item
+      parameters:
+      - in: path
+        name: item_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - cafe
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CafeImageRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CafeImageRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CafeImageRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CafeImage'
+          description: ''
+    patch:
+      operationId: cafe_items_images_partial_update
+      description: Owner-only.
+      summary: Partially update a menu item image
+      parameters:
+      - in: path
+        name: item_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - cafe
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCafeImageRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCafeImageRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCafeImageRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CafeImage'
+          description: ''
+    delete:
+      operationId: cafe_items_images_destroy
+      description: Owner-only.
+      summary: Delete a menu item image
+      parameters:
+      - in: path
+        name: item_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - cafe
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: Deleted
+  /api/cafe/items/{item_id}/images/{image_id}/:
+    get:
+      operationId: cafe_items_images_list_2
+      summary: List images for a menu item
+      parameters:
+      - in: path
+        name: image_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: item_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - cafe
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CafeImage'
+          description: ''
+    post:
+      operationId: cafe_items_images_create_2
+      description: Owner-only.
+      summary: Upload an image for a menu item
+      parameters:
+      - in: path
+        name: image_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: item_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - cafe
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CafeImageRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CafeImageRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CafeImageRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CafeImage'
+          description: ''
+    patch:
+      operationId: cafe_items_images_partial_update_2
+      description: Owner-only.
+      summary: Partially update a menu item image
+      parameters:
+      - in: path
+        name: image_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: item_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - cafe
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCafeImageRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCafeImageRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCafeImageRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CafeImage'
+          description: ''
+    delete:
+      operationId: cafe_items_images_destroy_2
+      description: Owner-only.
+      summary: Delete a menu item image
+      parameters:
+      - in: path
+        name: image_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: item_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - cafe
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: Deleted
+  /api/gallery/:
+    get:
+      operationId: gallery_list
+      summary: List gallery images
+      tags:
+      - gallery
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/GalleryImage'
+          description: ''
+    post:
+      operationId: gallery_create
+      description: Owner-only.
+      summary: Upload a gallery image
+      tags:
+      - gallery
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GalleryImageRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/GalleryImageRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/GalleryImageRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GalleryImage'
+          description: ''
+  /api/gallery/{id}/:
+    get:
+      operationId: gallery_retrieve
+      summary: Retrieve a gallery image
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - gallery
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GalleryImage'
+          description: ''
+    patch:
+      operationId: gallery_partial_update
+      description: Owner-only.
+      summary: Partially update a gallery image
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - gallery
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedGalleryImageRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedGalleryImageRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedGalleryImageRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GalleryImage'
+          description: ''
+    delete:
+      operationId: gallery_destroy
+      description: Owner-only.
+      summary: Delete a gallery image
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - gallery
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: Deleted
+  /api/testimonials/:
+    get:
+      operationId: testimonials_list
+      summary: List testimonials
+      tags:
+      - testimonials
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Testimonial'
+          description: ''
+    post:
+      operationId: testimonials_create
+      description: 'Owner-managed: writes require a superuser JWT and are attributed
+        to that user.'
+      summary: Create a testimonial
+      tags:
+      - testimonials
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TestimonialRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TestimonialRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TestimonialRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Testimonial'
+          description: ''
+  /api/testimonials/{id}/:
+    get:
+      operationId: testimonials_retrieve
+      summary: Retrieve a testimonial
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - testimonials
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Testimonial'
+          description: ''
+    patch:
+      operationId: testimonials_partial_update
+      description: Owner-only.
+      summary: Partially update a testimonial
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - testimonials
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedTestimonialRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedTestimonialRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedTestimonialRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Testimonial'
+          description: ''
+    delete:
+      operationId: testimonials_destroy
+      description: Owner-only.
+      summary: Delete a testimonial
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - testimonials
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: Deleted
+  /api/enquiry/:
+    get:
+      operationId: enquiry_list
+      description: Owner-only. Lists all submitted room enquiries.
+      summary: List room enquiries
+      tags:
+      - enquiry
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RoomEnquiry'
+          description: ''
+    post:
+      operationId: enquiry_create
+      description: Public. Creates an enquiry for a room (referenced by slug). Status
+        defaults to 'pending'.
+      summary: Submit a room enquiry
+      tags:
+      - enquiry
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RoomEnquiryRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RoomEnquiryRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RoomEnquiryRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomEnquiry'
+          description: ''
+components:
+  schemas:
+    CafeCategory:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        blurb:
+          type: string
+        is_active:
+          type: boolean
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CafeMenuItem'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - items
+      - name
+      - updated_at
+    CafeCategoryRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        blurb:
+          type: string
+        is_active:
+          type: boolean
+      required:
+      - name
+    CafeImage:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        image:
+          type: string
+          format: uri
+        alt_text:
+          type: string
+          maxLength: 255
+        is_primary:
+          type: boolean
+      required:
+      - id
+      - image
+    CafeImageRequest:
+      type: object
+      properties:
+        image:
+          type: string
+          format: binary
+        alt_text:
+          type: string
+          maxLength: 255
+        is_primary:
+          type: boolean
+      required:
+      - image
+    CafeMenuItem:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 150
+        description:
+          type: string
+        price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        tags: {}
+        is_available:
+          type: boolean
+        images:
+          type: array
+          items:
+            $ref: '#/components/schemas/CafeImage'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - images
+      - name
+      - price
+      - updated_at
+    CafeMenuItemRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        description:
+          type: string
+        price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        tags: {}
+        is_available:
+          type: boolean
+      required:
+      - name
+      - price
+    GalleryImage:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          maxLength: 150
+        description:
+          type: string
+        image:
+          type: string
+          format: uri
+        category:
+          type: string
+          maxLength: 100
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - image
+      - title
+      - updated_at
+    GalleryImageRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 150
+        description:
+          type: string
+        image:
+          type: string
+          format: binary
+        category:
+          type: string
+          maxLength: 100
+        is_active:
+          type: boolean
+      required:
+      - image
+      - title
+    LoginRequest:
+      type: object
+      properties:
+        username:
+          type: string
+          minLength: 1
+        password:
+          type: string
+          writeOnly: true
+          minLength: 1
+      required:
+      - password
+      - username
+    Me:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        username:
+          type: string
+          readOnly: true
+          description: Required. 150 characters or fewer. Letters, digits and @/./+/-/_
+            only.
+        email:
+          type: string
+          format: email
+          readOnly: true
+          title: Email address
+        first_name:
+          type: string
+          readOnly: true
+        last_name:
+          type: string
+          readOnly: true
+        display_name:
+          type: string
+          readOnly: true
+        is_staff:
+          type: boolean
+          readOnly: true
+          title: Staff status
+          description: Designates whether the user can log into this admin site.
+        is_superuser:
+          type: boolean
+          readOnly: true
+          title: Superuser status
+          description: Designates that this user has all permissions without explicitly
+            assigning them.
+      required:
+      - display_name
+      - email
+      - first_name
+      - id
+      - is_staff
+      - is_superuser
+      - last_name
+      - username
+    PatchedCafeCategoryRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        blurb:
+          type: string
+        is_active:
+          type: boolean
+    PatchedCafeImageRequest:
+      type: object
+      properties:
+        image:
+          type: string
+          format: binary
+        alt_text:
+          type: string
+          maxLength: 255
+        is_primary:
+          type: boolean
+    PatchedCafeMenuItemRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        description:
+          type: string
+        price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        tags: {}
+        is_available:
+          type: boolean
+    PatchedGalleryImageRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 150
+        description:
+          type: string
+        image:
+          type: string
+          format: binary
+        category:
+          type: string
+          maxLength: 100
+        is_active:
+          type: boolean
+    PatchedRoomFacilityRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+    PatchedRoomImageRequest:
+      type: object
+      properties:
+        image:
+          type: string
+          format: binary
+        alt_text:
+          type: string
+          maxLength: 255
+        is_primary:
+          type: boolean
+    PatchedRoomRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        slug:
+          oneOf:
+          - type: string
+            maxLength: 50
+            pattern: ^[-a-zA-Z0-9_]+$
+          - type: string
+            maxLength: 0
+        short_description:
+          type: string
+          minLength: 1
+        long_description:
+          type: string
+          minLength: 1
+        max_guests:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        bedrooms:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        bathrooms:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        bed_type:
+          type: string
+          nullable: true
+          maxLength: 100
+        price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          nullable: true
+        availability_text:
+          type: string
+          nullable: true
+          maxLength: 255
+        is_active:
+          type: boolean
+    PatchedTestimonialRequest:
+      type: object
+      properties:
+        message:
+          type: string
+          minLength: 1
+        rating:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        is_active:
+          type: boolean
+    Room:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        slug:
+          oneOf:
+          - type: string
+            maxLength: 50
+            pattern: ^[-a-zA-Z0-9_]+$
+          - type: string
+            maxLength: 0
+        short_description:
+          type: string
+        long_description:
+          type: string
+        max_guests:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        bedrooms:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        bathrooms:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        bed_type:
+          type: string
+          nullable: true
+          maxLength: 100
+        price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          nullable: true
+        availability_text:
+          type: string
+          nullable: true
+          maxLength: 255
+        is_active:
+          type: boolean
+        facilities:
+          type: array
+          items:
+            $ref: '#/components/schemas/RoomFacility'
+          readOnly: true
+        images:
+          type: array
+          items:
+            $ref: '#/components/schemas/RoomImage'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - facilities
+      - id
+      - images
+      - long_description
+      - name
+      - short_description
+      - updated_at
+    RoomEnquiry:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        phone:
+          type: string
+          maxLength: 20
+        check_in:
+          type: string
+          format: date
+        check_out:
+          type: string
+          format: date
+        number_of_guests:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        room:
+          type: string
+        room_name:
+          type: string
+          readOnly: true
+        message:
+          type: string
+        status:
+          allOf:
+          - $ref: '#/components/schemas/StatusEnum'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - check_in
+      - check_out
+      - created_at
+      - id
+      - name
+      - number_of_guests
+      - phone
+      - room
+      - room_name
+      - status
+    RoomEnquiryRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        phone:
+          type: string
+          minLength: 1
+          maxLength: 20
+        check_in:
+          type: string
+          format: date
+        check_out:
+          type: string
+          format: date
+        number_of_guests:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        room:
+          type: string
+          minLength: 1
+        message:
+          type: string
+      required:
+      - check_in
+      - check_out
+      - name
+      - number_of_guests
+      - phone
+      - room
+    RoomFacility:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+      required:
+      - id
+      - name
+    RoomFacilityRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+      required:
+      - name
+    RoomImage:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        room:
+          type: integer
+          readOnly: true
+        image:
+          type: string
+          format: uri
+        alt_text:
+          type: string
+          maxLength: 255
+        is_primary:
+          type: boolean
+      required:
+      - id
+      - image
+      - room
+    RoomImageRequest:
+      type: object
+      properties:
+        image:
+          type: string
+          format: binary
+        alt_text:
+          type: string
+          maxLength: 255
+        is_primary:
+          type: boolean
+      required:
+      - image
+    RoomRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        slug:
+          oneOf:
+          - type: string
+            maxLength: 50
+            pattern: ^[-a-zA-Z0-9_]+$
+          - type: string
+            maxLength: 0
+        short_description:
+          type: string
+          minLength: 1
+        long_description:
+          type: string
+          minLength: 1
+        max_guests:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        bedrooms:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        bathrooms:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        bed_type:
+          type: string
+          nullable: true
+          maxLength: 100
+        price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          nullable: true
+        availability_text:
+          type: string
+          nullable: true
+          maxLength: 255
+        is_active:
+          type: boolean
+      required:
+      - long_description
+      - name
+      - short_description
+    StatusEnum:
+      enum:
+      - pending
+      - contacted
+      - resolved
+      - cancelled
+      type: string
+      description: |-
+        * `pending` - Pending
+        * `contacted` - Contacted
+        * `resolved` - Resolved
+        * `cancelled` - Cancelled
+    Testimonial:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          readOnly: true
+        message:
+          type: string
+        rating:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - message
+      - name
+      - updated_at
+    TestimonialRequest:
+      type: object
+      properties:
+        message:
+          type: string
+          minLength: 1
+        rating:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        is_active:
+          type: boolean
+      required:
+      - message
+    TokenPair:
+      type: object
+      properties:
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+          readOnly: true
+      required:
+      - access
+      - refresh
+    TokenRefresh:
+      type: object
+      properties:
+        access:
+          type: string
+          readOnly: true
+      required:
+      - access
+    TokenRefreshRequest:
+      type: object
+      properties:
+        refresh:
+          type: string
+          writeOnly: true
+          minLength: 1
+      required:
+      - refresh
+  securitySchemes:
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

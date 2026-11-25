@@ -9,6 +9,7 @@ import { extractList } from "@/api/normalize";
 import { Alert } from "@/components/admin/Alert";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { ErrorState } from "@/components/admin/StateViews";
+import { Skeleton } from "@/components/Skeleton";
 import { useAsync } from "@/hooks/useApi";
 
 function countOrNull(result) {
@@ -64,9 +65,14 @@ export default function DashboardPage() {
         ) : null}
 
         {loading ? (
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4" aria-busy="true">
             {STATS.map((stat) => (
-              <li key={stat.key} className="animate-pulse rounded-3xl border border-line bg-snow p-6 shadow-sm" />
+              <li key={stat.key} className="flex flex-col rounded-3xl border border-line bg-snow p-6 shadow-sm">
+                <Skeleton className="h-11 w-11 rounded-2xl" />
+                <Skeleton className="mt-4 h-8 w-16 rounded-lg" />
+                <Skeleton className="mt-2 h-4 w-24 rounded-full" />
+                <Skeleton className="mt-4 h-4 w-20 rounded-full" />
+              </li>
             ))}
           </ul>
         ) : (

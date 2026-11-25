@@ -37,7 +37,7 @@ export const values = [
 // Used for the quick "at a glance" strip. Anything still bracketed is hidden,
 // so fill these in as you confirm them.
 export const atAGlance = [
-    { label: "Rooms", value: "3" },
+    { label: "Rooms", value: "2" },
     { label: "Café", value: "On property" },
     { label: "Setting", value: "Himachal Pradesh" },
     { label: "Wi-Fi", value: "Throughout" },

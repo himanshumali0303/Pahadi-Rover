@@ -5,6 +5,7 @@ import { Container } from "@/components/Container";
 import { Reveal } from "@/components/Reveal";
 import { SafeImage } from "@/components/admin/SafeImage";
 import { SectionHeading } from "@/components/SectionHeading";
+import { Skeleton } from "@/components/Skeleton";
 import { useCafeMenu } from "@/hooks/useApi";
 
 const TAG_LABELS = {
@@ -171,22 +172,45 @@ function MenuNav({ categories, activeId, onSelect }) {
   );
 }
 
+/**
+ * Mirrors the real MenuItemCard (full-bleed h-44 image, padded content with a
+ * name/price row, description and tag chips) so the grid holds its shape and
+ * nothing jumps when the menu arrives.
+ */
 function MenuSkeleton() {
   return (
     <div className="mt-10" role="status" aria-live="polite">
       <span className="sr-only">Loading the menu…</span>
+
       <div className="flex flex-wrap justify-center gap-2" aria-hidden="true">
         {Array.from({ length: 4 }).map((_, index) => (
-          <span key={index} className="h-9 w-24 animate-pulse rounded-full bg-mist" />
+          <Skeleton key={index} className="h-9 w-24 rounded-full" />
         ))}
       </div>
-      <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
+
+      <div
+        className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+        aria-hidden="true"
+      >
         {Array.from({ length: 6 }).map((_, index) => (
-          <div key={index} className="animate-pulse rounded-3xl border border-line bg-snow p-5">
-            <div className="h-32 w-full rounded-2xl bg-mist" />
-            <div className="mt-4 h-4 w-2/3 rounded bg-mist" />
-            <div className="mt-2.5 h-3 w-full rounded bg-mist" />
-            <div className="mt-2 h-3 w-1/2 rounded bg-mist" />
+          <div
+            key={index}
+            className="flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-snow shadow-sm"
+          >
+            <Skeleton className="h-44 w-full" />
+            <div className="flex flex-1 flex-col p-5">
+              <div className="flex items-start justify-between gap-3">
+                <Skeleton className="h-5 w-2/3 rounded-lg" />
+                <Skeleton className="h-5 w-12 rounded-lg" />
+              </div>
+              <Skeleton className="mt-2.5 h-3.5 w-full rounded-full" />
+              <Skeleton className="mt-2 h-3.5 w-5/6 rounded-full" />
+              <div className="mt-4 flex gap-1.5">
+                <Skeleton className="h-6 w-14 rounded-full" />
+                <Skeleton className="h-6 w-16 rounded-full" />
+                <Skeleton className="h-6 w-12 rounded-full" />
+              </div>
+            </div>
           </div>
         ))}
       </div>

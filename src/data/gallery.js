@@ -89,8 +89,8 @@ export const galleryImages = [
 ];
 // The banner is the wide strip at the top of the gallery, kept separate from
 // the lightbox set.
-export const MOUNTAIN_BANNER = {
-    src: "/views/mountain-banner.jpg",
+export const view_05 = {
+    src: "/views/view_05.jpg",
     alt: "Panoramic mountain view across the valley",
     width: 540,
     height: 360,

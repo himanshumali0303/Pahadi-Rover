@@ -35,13 +35,13 @@ const MENU = [
 ];
 export default function CafePage() {
     return (<>
-      <PageHero eyebrow="The CafÃ©" title="Good Coffee. Good Food. Mountain Views." subtitle="The heart of Pahadi Rovers â€” a warm space to sit back, sip something good and watch the mountains." image="/cafe/cafe-02.jpg" imageAlt="Inside the cafÃ© at Pahadi Rovers"/>
+      <PageHero eyebrow="The Cafe" title="Good Coffee. Good Food. Mountain Views." subtitle="The heart of Pahadi Rovers â€” a warm space to sit back, sip something good and watch the mountains." image="/cafe/cafe-07.jpg" imageAlt="Inside the cafÃ© at Pahadi Rovers"/>
 
       <section className="py-16 sm:py-24">
         <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <Reveal>
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-muted">
-              Our CafÃ©
+              Our Cafe
             </p>
             <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-text sm:text-4xl">
               A space for slow mornings
@@ -80,16 +80,16 @@ export default function CafePage() {
           <Reveal delay={100}>
             <div className="grid gap-4">
               <div className="overflow-hidden rounded-3xl">
-                <img src="/cafe/cafe-01.jpg" alt="The cafÃ© at Pahadi Rovers" width={720} height={480} className="aspect-[3/2] w-full object-cover"
+                <img src="/cafe/cafe-08.jpg" alt="The cafe at Pahadi Rovers" width={720} height={480} className="aspect-[3/2] w-full object-cover"
         loading="lazy"/>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="overflow-hidden rounded-3xl">
-                  <img src="/cafe/cafe-10.jpg" alt="Coffee, freshly made" width={360} height={360} className="aspect-square w-full object-cover"
+                  <img src="/cafe/cafe-09.jpg" alt="Coffee, freshly made" width={360} height={360} className="aspect-square w-full object-cover"
         loading="lazy"/>
                 </div>
                 <div className="overflow-hidden rounded-3xl">
-                  <img src="/cafe/cafe-07.jpg" alt="Chai and a warm mug" width={360} height={360} className="aspect-square w-full object-cover"
+                  <img src="/cafe/cafe-19.jpg" alt="Chai and a warm mug" width={360} height={360} className="aspect-square w-full object-cover"
         loading="lazy"/>
                 </div>
               </div>

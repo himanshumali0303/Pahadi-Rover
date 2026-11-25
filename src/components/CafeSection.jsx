@@ -14,10 +14,7 @@ export function CafeSection() {
     return (<section className="bg-mist/60 py-16 sm:py-24">
       <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <Reveal>
-          {/* <p className="text-xs font-bold uppercase tracking-[0.22em] text-muted">
-            The CafÃ©
-          </p> */}
-          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-text sm:text-4xl">
+         <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-text sm:text-4xl">
             Good Coffee. Good Food. Mountain Views.
           </h2>
           <p className="mt-5 leading-relaxed text-muted sm:text-lg">
@@ -42,12 +39,12 @@ export function CafeSection() {
         <Reveal delay={100}>
           <div className="grid grid-cols-2 gap-4">
             <div className="overflow-hidden rounded-3xl">
-              <img src="/cafe/cafe-03.jpg" alt="Seating by the window at the cafÃ©" width={480} height={600} className="aspect-[3/4] h-full w-full object-cover"
+              <img src="/cafe/cafe-18.jpg" alt="Seating by the window at the cafÃ©" width={480} height={600} className="aspect-[3/4] h-full w-full object-cover"
         loading="lazy"/>
             </div>
             <div className="mt-8 space-y-4">
               <div className="overflow-hidden rounded-3xl">
-                <img src="/cafe/cafe-06.jpg" alt="Morning at the cafÃ© counter" width={480} height={360} className="aspect-[4/3] w-full object-cover"
+                <img src="/cafe/cafe-19.jpg" alt="Morning at the cafÃ© counter" width={480} height={360} className="aspect-[4/3] w-full object-cover"
         loading="lazy"/>
               </div>
               <div className="overflow-hidden rounded-3xl">

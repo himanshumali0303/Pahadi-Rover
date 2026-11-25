@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Container } from "@/components/Container";
 import { Button } from "@/components/Button";
+import { Skeleton } from "@/components/Skeleton";
 import { RoomImageGallery } from "@/components/RoomImageGallery";
 import { RoomPrice } from "@/components/RoomPrice";
 import { FacilityChips } from "@/components/FacilityChips";
@@ -12,21 +13,50 @@ import { errorMessage } from "@/api/client";
 import { fetchRoomBundle, useAsync } from "@/hooks/useApi";
 import { galleryImagesOf, roomSummary } from "@/lib/roomDisplay";
 
+/**
+ * Mirrors the loaded room layout — gallery + sticky booking card, then the
+ * "About / Facilities" row — so the skeleton occupies the same space and the
+ * page does not shift when data arrives.
+ */
 function DetailsSkeleton() {
   return (
-    <div className="grid gap-10 lg:grid-cols-5" aria-busy="true" aria-label="Loading room">
-      <div className="lg:col-span-3">
-        <div className="aspect-[4/3] w-full animate-pulse rounded-2xl bg-mist" />
-        <div className="mt-4 flex gap-2">
-          {Array.from({ length: 5 }).map((_, index) => (
-            <div key={index} className="h-16 w-20 animate-pulse rounded-lg bg-mist" />
-          ))}
+    <div aria-busy="true" aria-label="Loading room">
+      <div className="grid gap-10 lg:grid-cols-5">
+        <div className="lg:col-span-3">
+          <Skeleton className="aspect-[4/3] w-full rounded-2xl" />
+          <div className="mt-4 flex gap-2">
+            {Array.from({ length: 5 }).map((_, index) => (
+              <Skeleton key={index} className="h-16 w-20 rounded-lg" />
+            ))}
+          </div>
         </div>
+
+        <aside className="lg:col-span-2">
+          <div className="rounded-3xl border border-line bg-snow p-6 shadow-sm">
+            <Skeleton className="h-9 w-32 rounded-lg" />
+            <Skeleton className="mt-3 h-4 w-40 rounded-full" />
+            <Skeleton className="mt-5 h-11 w-full rounded-xl" />
+            <Skeleton className="mt-4 h-3.5 w-full rounded-full" />
+            <Skeleton className="mt-2 h-3.5 w-3/4 rounded-full" />
+          </div>
+        </aside>
       </div>
-      <div className="space-y-4 lg:col-span-2">
-        <div className="h-8 w-40 animate-pulse rounded-full bg-mist" />
-        <div className="h-4 w-full animate-pulse rounded-full bg-mist" />
-        <div className="h-11 w-full animate-pulse rounded-xl bg-mist" />
+
+      <div className="mt-12 grid gap-10 lg:grid-cols-3">
+        <div className="lg:col-span-2">
+          <Skeleton className="h-6 w-40 rounded-lg" />
+          <Skeleton className="mt-4 h-4 w-full rounded-full" />
+          <Skeleton className="mt-2.5 h-4 w-11/12 rounded-full" />
+          <Skeleton className="mt-2.5 h-4 w-4/5 rounded-full" />
+        </div>
+        <div>
+          <Skeleton className="h-6 w-28 rounded-lg" />
+          <div className="mt-4 space-y-2.5">
+            <Skeleton className="h-5 w-36 rounded-full" />
+            <Skeleton className="h-5 w-32 rounded-full" />
+            <Skeleton className="h-5 w-40 rounded-full" />
+          </div>
+        </div>
       </div>
     </div>
   );

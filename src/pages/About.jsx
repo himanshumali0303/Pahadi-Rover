@@ -44,7 +44,7 @@ export default function AboutPage() {
         <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <Reveal>
             <div className="overflow-hidden rounded-3xl">
-              <img src="/cafe/cafe-01.jpg" alt="Outside the main building" width={640} height={800} className="aspect-[4/5] h-full w-full object-cover"
+              <img src="/cafe/cafe-01.jpg" alt="Outside the main building" width={600} height={800} className="aspect-[5/5] h-full w-full object-cover"
         loading="lazy"/>
             </div>
           </Reveal>
@@ -134,7 +134,7 @@ export default function AboutPage() {
         </section> */}
 
       {/* Photo strip */}
-      <section className="pb-16 sm:pb-24">
+      {/* <section className="pb-16 sm:pb-24">
         <Container>
           <Reveal>
             <div className="grid gap-4 sm:grid-cols-3">
@@ -151,7 +151,7 @@ export default function AboutPage() {
             </p>
           </Reveal>
         </Container>
-      </section>
+      </section> */}
 
       <TestimonialsSection />
       <FaqSection />

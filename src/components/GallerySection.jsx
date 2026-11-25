@@ -2,12 +2,36 @@ import { useState } from "react";
 import { Container } from "@/components/Container";
 import { GalleryLightbox } from "@/components/GalleryLightbox";
 import { SectionHeading } from "@/components/SectionHeading";
-import { galleryCategories, galleryImages, MOUNTAIN_BANNER, } from "@/data/gallery";
+import { Skeleton } from "@/components/Skeleton";
+import { galleryCategories, galleryImages,view_05 } from "@/data/gallery";
 import { getGallery } from "@/api/gallery";
 import { mapGalleryRecord } from "@/api/normalize";
 import { useLiveList } from "@/hooks/useApi";
 
 const STATIC_FILTERS = ["All", ...galleryCategories];
+
+/** Mirrors the filter row + the 2/3-column aspect-[4/3] photo grid. */
+function GallerySkeleton() {
+  return (
+    <div role="status" aria-live="polite">
+      <span className="sr-only">Loading the gallery…</span>
+
+      <div className="mt-10 flex flex-wrap items-center justify-center gap-2" aria-hidden="true">
+        {Array.from({ length: 5 }).map((_, index) => (
+          <Skeleton key={index} className="h-9 w-24 rounded-full" />
+        ))}
+      </div>
+
+      <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3" aria-hidden="true">
+        {Array.from({ length: 6 }).map((_, index) => (
+          <li key={index}>
+            <Skeleton className="aspect-4/3 w-full rounded-2xl" />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export function GallerySection({ showHeading = true, }) {
     const [filter, setFilter] = useState("All");
@@ -25,9 +49,9 @@ export function GallerySection({ showHeading = true, }) {
         : source.filter((image) => image.category === activeFilter);
     const photoCount = source.length;
     return (<section id="gallery" className="scroll-mt-24 py-16 sm:py-24">
-      {/* Mountain banner sits at the top of the gallery, full-bleed. */}
+     
       <div className="relative isolate mb-12 overflow-hidden sm:mb-16">
-        <img src={MOUNTAIN_BANNER.src} alt={MOUNTAIN_BANNER.alt} width={MOUNTAIN_BANNER.width} height={MOUNTAIN_BANNER.height} className="h-[240px] w-full object-cover sm:h-[320px] lg:h-[380px]"
+        <img src={view_05.src} alt={view_05.alt} width={view_05.width} height={view_05.height} className="h-[240px] w-full object-cover sm:h-[320px] lg:h-[380px]"
         loading="eager"
         fetchPriority="high"/>
         <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/30 to-ink/20" aria-hidden="true"/>
@@ -46,30 +70,36 @@ export function GallerySection({ showHeading = true, }) {
       <Container>
         {showHeading ? (<SectionHeading eyebrow="Gallery" title="Moments at Pahadi Rovers" subtitle="A glimpse of the café, the rooms and the views that greet you here."/>) : null}
 
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Filter gallery by category">
-          {categories.map((category) => (<button key={category} type="button" aria-pressed={activeFilter === category} onClick={() => setFilter(category)} className={`rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pahadi ${activeFilter === category
-                ? "bg-pahadi text-snow"
-                : "bg-snow text-muted hover:bg-pahadi/5 hover:text-pahadi"}`}>
-              {category}
-            </button>))}
-        </div>
+        {live.loading ? (
+          <GallerySkeleton />
+        ) : (
+          <>
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Filter gallery by category">
+              {categories.map((category) => (<button key={category} type="button" aria-pressed={activeFilter === category} onClick={() => setFilter(category)} className={`rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pahadi ${activeFilter === category
+                    ? "bg-pahadi text-snow"
+                    : "bg-snow text-muted hover:bg-pahadi/5 hover:text-pahadi"}`}>
+                  {category}
+                </button>))}
+            </div>
 
-        <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
-          {images.map((image, index) => (<li key={image.id ?? `${image.category}-${index}`}>
-              <button type="button" onClick={() => setLightboxIndex(index)} aria-label={`Open photo: ${image.title}`} className="group relative block w-full overflow-hidden rounded-2xl border border-line focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pahadi">
-                <img src={image.src} alt={image.alt} width={image.width} height={image.height} className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy"/>
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"/>
-                <p className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-2 p-3 text-sm font-medium text-snow opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                  {image.title}
-                </p>
-              </button>
-            </li>))}
-        </ul>
+            <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+              {images.map((image, index) => (<li key={image.id ?? `${image.category}-${index}`}>
+                  <button type="button" onClick={() => setLightboxIndex(index)} aria-label={`Open photo: ${image.title}`} className="group relative block w-full overflow-hidden rounded-2xl border border-line focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pahadi">
+                    <img src={image.src} alt={image.alt} width={image.width} height={image.height} className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy"/>
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"/>
+                    <p className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-2 p-3 text-sm font-medium text-snow opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                      {image.title}
+                    </p>
+                  </button>
+                </li>))}
+            </ul>
 
-        <p className="mt-4 text-center text-xs text-muted">
-          {photoCount} photos from the café, rooms, views and the property. Tap
-          any photo to view it full screen.
-        </p>
+            <p className="mt-4 text-center text-xs text-muted">
+              {photoCount} photos from the café, rooms, views and the property. Tap
+              any photo to view it full screen.
+            </p>
+          </>
+        )}
 
         {lightboxIndex !== null ? (<GalleryLightbox images={images} index={lightboxIndex} onClose={() => setLightboxIndex(null)} onSelect={setLightboxIndex}/>) : null}
       </Container>
