@@ -1,7 +1,11 @@
 
-
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
+    {
+      "source": "/api",
+      "destination": "https://api.saharantechverse.com/api/"
+    },
     {
       "source": "/api/:path*",
       "destination": "https://api.saharantechverse.com/api/:path*"
