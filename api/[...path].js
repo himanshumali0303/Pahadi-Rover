@@ -1,4 +1,3 @@
-
 export default async function handler(req, res) {
   const method = req.method;
 
@@ -11,7 +10,7 @@ export default async function handler(req, res) {
   try {
     const incomingUrl = new URL(
       req.url,
-      "https://pahadi-rover-aqrx.vercel.app"
+      "https://pahadi-rover-aqrx.vercel.app",
     );
 
     const pathname = incomingUrl.pathname;
@@ -22,13 +21,13 @@ export default async function handler(req, res) {
       search: incomingUrl.search,
     });
 
-    const allowedPaths = [
-      "/api/rooms/",
-      "/api/cafe/categories/",
-    ];
+    if (pathname.includes("/cafe/")) {
+      console.log("CAFE ROUTE REACHED");
+    }
+    const allowedPaths = ["/api/rooms/", "/api/cafe/categories/"];
 
     const isAllowed = allowedPaths.some(
-      (path) => pathname === path || pathname.startsWith(path)
+      (path) => pathname === path || pathname.startsWith(path),
     );
 
     if (!isAllowed) {
@@ -39,9 +38,7 @@ export default async function handler(req, res) {
     }
 
     const target =
-      "https://api.saharantechverse.com" +
-      pathname +
-      incomingUrl.search;
+      "https://api.saharantechverse.com" + pathname + incomingUrl.search;
 
     const response = await fetch(target, {
       method,
@@ -55,10 +52,7 @@ export default async function handler(req, res) {
 
     res.status(response.status);
 
-    res.setHeader(
-      "Cache-Control",
-      "no-store, no-cache, must-revalidate"
-    );
+    res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
 
     if (contentType) {
       res.setHeader("Content-Type", contentType);
@@ -71,7 +65,6 @@ export default async function handler(req, res) {
     const data = await response.arrayBuffer();
 
     return res.send(Buffer.from(data));
-
   } catch (error) {
     console.error("[API PROXY ERROR]", error);
 
